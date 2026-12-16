@@ -2577,49 +2577,9 @@
         }
       },
 
-      /* ---- MOUNT 04: Peta Satelit Realistis 4 Situs Triangulasi Detektif Arsip ---- */
+      /* ---- MOUNT 04: Game Jejak Rempah — Arsip Triangulasi (Kompas Realistis + Meja Peta) ---- */
       mountM4() {
-        const s = this.state.m4;
-        const map = this.createRealisticMap('simMapM4', [-2.9, 106.4], 5, s.mapStyle);
-        if (!map) return;
-
-        const sites = [
-          { id: 'borobudur', lat: -7.6079, lng: 110.2038, name: 'Borobudur', tag: 'Visual 8–9M' },
-          { id: 'belitung',  lat: -2.74,   lng: 107.65,   name: 'Belitung/Cirebon', tag: 'Arkeologi' },
-          { id: 'pires',     lat: 2.1896,  lng: 102.2501, name: 'Malaka (Pires)', tag: 'Asing 1512' },
-          { id: 'prasasti',  lat: -2.9909, lng: 104.7566, name: 'Palembang', tag: 'Prasasti 682M' }
-        ];
-        const activeSites = sites.filter(x => s.sources.includes(x.id));
-
-        if (activeSites.length >= 2) {
-          const lineClr = activeSites.length >= 3 ? '#34D399' : '#FACC15';
-          for (let i = 0; i < activeSites.length; i++) {
-            for (let j = i + 1; j < activeSites.length; j++) {
-              L.polyline([[activeSites[i].lat, activeSites[i].lng], [activeSites[j].lat, activeSites[j].lng]], {
-                color: lineClr, weight: 2.6, dashArray: '6, 5', opacity: 0.92
-              }).addTo(map);
-            }
-          }
-          if (activeSites.length >= 3) {
-            L.polygon(activeSites.map(a => [a.lat, a.lng]), {
-              color: '#10B981', weight: 1.4, fillColor: '#34D399', fillOpacity: 0.18
-            }).addTo(map);
-          }
-        }
-
-        sites.forEach(st => {
-          const on = s.sources.includes(st.id);
-          const ic = L.divIcon({
-            className: '',
-            html: `<div class="map-pin-wrap">
-              <div style="width:26px;height:26px;border-radius:9999px;background:${on ? '#F59E0B' : '#475569'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.45)">${on ? '✓' : '•'}</div>
-              <div class="map-pin-label ${on ? 'selected' : ''}">${st.name}</div>
-            </div>`,
-            iconSize: [96, 44], iconAnchor: [48, 13]
-          });
-          const m = L.marker([st.lat, st.lng], { icon: ic }).addTo(map);
-          m.on('click', () => this.toggleM4Source(st.id));
-        });
+        TriangGame.mount();
       },
 
       /* ---- CANVAS 03: Mini-Game Kapal Jong Cutout di Laut Berombak ---- */
@@ -2994,62 +2954,1170 @@
         `;
       },
 
-      /* ---- UI LAB DETEKTIF 04: Peta Satelit 4 Situs Triangulasi ---- */
+      /* ---- UI LAB DETEKTIF 04: Game Jejak Rempah — Arsip Triangulasi ---- */
       renderM4() {
-        const s = this.state.m4;
-        const catalog = [
-          { id: 'borobudur', label: 'Relief Borobudur', critic: 'Visual kapal bercadik (abad 8–9 M), bukan cetak biru teknis.' },
-          { id: 'belitung', label: 'Belitung & Cirebon', critic: 'Arkeologi keramik Tiongkok, bahan organik mudah lapuk.' },
-          { id: 'pires', label: 'Suma Oriental', critic: 'Data bandar & syahbandar kaya, perlu cek bias Portugis.' },
-          { id: 'prasasti', label: 'Kedukan Bukit & I-Tsing', critic: 'Menguatkan bukti tertulis awal Sriwijaya abad ke-7 M.' }
-        ];
-        const picked = catalog.filter(c => s.sources.includes(c.id));
-        const validity = picked.length === 1 ? 35 : (picked.length === 2 ? 70 : (picked.length === 3 ? 90 : 100));
-        const steps = [
-          { n: 1, name: 'Heuristik', desc: `Mengumpulkan ${picked.length} sumber primer: ${picked.map(x => x.label).join(', ')}.` },
-          { n: 2, name: 'Kritik Sumber', desc: picked.map(x => `• <b>${x.label}:</b> ${x.critic}`).join('<br/>') },
-          { n: 3, name: 'Interpretasi', desc: picked.length >= 2 ? `Triangulasi ${picked.length} situs berbeda di peta saling menguatkan dan menekan bias satu sumber.` : `Baru 1 sumber—centang minimal 2–3 situs di peta untuk triangulasi!` },
-          { n: 4, name: 'Historiografi', desc: picked.length >= 3 ? `✅ Historiografi kuat siap ditulis: gabungan situs visual, arkeologi, dan catatan tertulis membuktikan kejayaan maritim Nusantara.` : `📝 Tambahkan situs pembanding agar kesimpulan sejarah makin kokoh.` }
-        ];
-        const cur = steps[s.step - 1];
+        return TriangGame.render();
+      }
+    };
 
+    /* ============================================================================
+       5D. GAME JEJAK REMPAH: ARSIP TRIANGULASI (Kompas Realistis + Peta + Deduksi)
+       ============================================================================ */
+    const TriangGame = {
+      rafId: null,
+      mode: 'compass', // compass | map | logbook
+      activePillarId: 'p12',
+      heading: 12,          // 0..359.9° arah bidik pemain saat ini
+      needleAngle: 12,      // posisi jarum magnetik (fisika pegas realistis)
+      needleVel: 0,
+      declinationOn: false, // koreksi deklinasi magnetik (-6° di Tugu S.04)
+      lockedBearings: {},   // { p12: 45, s04: 310, t08: 0 }
+      selectedMapLm: 'p12',
+      plotAngle: 225,       // Back Azimuth aktif di busur derajat meja peta
+      plottedLines: {},     // { p12: 225, s04: 130, t08: 180 }
+      mapZoom: 1,
+      mapPanX: 0,
+      mapPanY: 0,
+      discovered: false,
+      hitPoint: null,
+      deductionChoice: null,
+      solved: false,
+      xpAwarded: false,
+
+      /* Data Skenario Vertical Slice PRD: Kapal Rempah De Eendracht (Banda, 1621) */
+      wreck: { x: 180, y: 175, coord: '4°31\'S, 129°53\'E', site: 'Karang Selatan Banda' },
+      pillars: [
+        {
+          id: 'p12', code: 'P.12', name: 'Tugu P.12 — Dermaga Neira', elev: '+14m',
+          weather: 'Cerah', anomaly: 0, fog: false,
+          lmName: '🌋 Gunung Api Banda', lmShort: 'Gunung Api', lmIcon: '🌋',
+          lmX: 245, lmY: 110, lmElev: '+656m',
+          trueBearing: 45, trueBackAzimuth: 225,
+          hint: 'Bidik puncak Gunung Api Banda di Timur Laut (~45°).'
+        },
+        {
+          id: 's04', code: 'S.04', name: 'Tugu S.04 — Tanjung Besi', elev: '+22m',
+          weather: 'Kabut & Bijih Besi', anomaly: 6, fog: true,
+          lmName: '🗼 Mercusuar Tanjung', lmShort: 'Mercusuar', lmIcon: '🗼',
+          lmX: 102, lmY: 110, lmElev: '+42m',
+          trueBearing: 310, trueBackAzimuth: 130,
+          hint: '⚠️ Anomali pasir bijih besi (+6°)! Aktifkan Koreksi Deklinasi (−6°) lalu bidik Mercusuar (~310°).'
+        },
+        {
+          id: 't08', code: 'T.08', name: 'Tugu T.08 — Bukit Benteng', elev: '+38m',
+          weather: 'Berangin (Opsional)', anomaly: 0, fog: false,
+          lmName: '🏝️ Karang Nailaka', lmShort: 'Nailaka', lmIcon: '🏝️',
+          lmX: 180, lmY: 62, lmElev: '+18m',
+          trueBearing: 0, trueBackAzimuth: 180,
+          hint: 'Titik verifikasi ke-3 (bonus): bidik Karang Nailaka tepat ke Utara (0°).'
+        }
+      ],
+
+      deductionOptions: [
+        {
+          id: 'sabotase',
+          title: 'Serangan armada bajak laut Eropa di laut dalam',
+          desc: 'Kapal diserang dan seluruh muatan pala dirampok habis sebelum tenggelam.',
+          ok: false,
+          fb: 'Kurang tepat! Arsip & lokasi perpotongan justru di karang dangkal dekat Tanjung Besi dengan muatan pala masih utuh di palka.'
+        },
+        {
+          id: 'deklinasi',
+          title: 'Kesalahan navigasi akibat anomali magnetik & kabut tebal',
+          desc: 'Nakhoda De Eendracht lupa mengoreksi deklinasi bijih besi (+6°) di Tanjung Besi saat kabut, sehingga melenceng menabrak Karang Selatan Banda.',
+          ok: true,
+          fb: 'BRILIAN! Hasil triangulasi tepat di Karang Selatan Banda + catatan anomali bijih besi & kabut membuktikan penyimpangan kompas tanpa koreksi deklinasi memicu karamnya De Eendracht!'
+        },
+        {
+          id: 'gunung',
+          title: 'Letusan lava langsung yang menenggelamkan dermaga Neira',
+          desc: 'Kapal tidak pernah berlayar keluar dari Dermaga Neira.',
+          ok: false,
+          fb: 'Tidak cocok dengan koordinat triangulasi! Perpotongan garis Back Azimuth 225° & 130° berada di perairan selatan, bukan di Dermaga Neira.'
+        }
+      ],
+
+      destroy() {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      },
+
+      normDeg(d) {
+        return ((d % 360) + 360) % 360;
+      },
+
+      degDiff(a, b) {
+        let diff = this.normDeg(a - b);
+        if (diff > 180) diff -= 360;
+        return diff;
+      },
+
+      cardinalLabel(deg) {
+        const dirs = ['U', 'TL', 'T', 'TG', 'S', 'BD', 'B', 'BL'];
+        return dirs[Math.round(this.normDeg(deg) / 45) % 8];
+      },
+
+      getActivePillar() {
+        return this.pillars.find(p => p.id === this.activePillarId) || this.pillars[0];
+      },
+
+      getEffectiveBearing() {
+        const p = this.getActivePillar();
+        const drift = (p.anomaly && !this.declinationOn) ? p.anomaly : 0;
+        return Math.round(this.normDeg(this.heading + drift));
+      },
+
+      setMode(m) {
+        AudioMgr.play('tab');
+        this.mode = m;
+        if (m === 'map') {
+          const firstLocked = Object.keys(this.lockedBearings)[0] || 'p12';
+          this.selectedMapLm = firstLocked;
+          if (this.lockedBearings[firstLocked] !== undefined) {
+            this.plotAngle = this.normDeg(this.lockedBearings[firstLocked] + 180);
+          }
+        }
+        App.render();
+      },
+
+      selectPillar(pid) {
+        AudioMgr.play('click');
+        this.activePillarId = pid;
+        this.declinationOn = false;
+        // Mulai dari sudut acak yang aman agar pemain membidik sendiri
+        this.heading = pid === 'p12' ? 12 : (pid === 's04' ? 275 : 330);
+        App.render();
+      },
+
+      setHeading(val) {
+        this.heading = this.normDeg(Number(val) || 0);
+        this.updateCompassReadoutDOM();
+      },
+
+      nudgeHeading(delta) {
+        AudioMgr.play('click');
+        this.heading = this.normDeg(this.heading + delta);
+        const sl = document.getElementById('triangHeadSlider');
+        if (sl) sl.value = Math.round(this.heading);
+        this.updateCompassReadoutDOM();
+      },
+
+      toggleDeclination() {
+        AudioMgr.play('card');
+        this.declinationOn = !this.declinationOn;
+        UI.toast(this.declinationOn ? 'Koreksi Deklinasi −6° aktif! Jarum stabil.' : 'Koreksi Deklinasi dimatikan.', '🧭');
+        App.render();
+      },
+
+      updateCompassReadoutDOM() {
+        const b = this.getEffectiveBearing();
+        const el = document.getElementById('triangBearingReadout');
+        if (el) el.textContent = `${String(b).padStart(3, '0')}° ${this.cardinalLabel(b)}`;
+      },
+
+      lockBearing() {
+        const p = this.getActivePillar();
+        const b = this.getEffectiveBearing();
+        const err = Math.abs(this.degDiff(b, p.trueBearing));
+        const visualErr = Math.abs(this.degDiff(this.heading, p.trueBearing));
+
+        if (p.anomaly && !this.declinationOn && visualErr <= 5) {
+          AudioMgr.play('alert');
+          UI.toast(`Arah visual pas, tapi anomali bijih besi menggeser jarum +${p.anomaly}°! Aktifkan Koreksi Deklinasi dulu.`, '🧲');
+          return;
+        }
+        if (err > 5) {
+          AudioMgr.play('incorrect');
+          UI.toast(`Bidikan meleset (${b}°). Arahkan garis bidik merah tepat ke ${p.lmShort}!`, '🎯');
+          return;
+        }
+
+        this.lockedBearings[p.id] = b;
+        AudioMgr.play('correct');
+        const count = Object.keys(this.lockedBearings).length;
+        UI.toast(`Sudut ${p.code} → ${p.lmShort} (${b}°) terkunci!${count >= 2 ? ' Siap ke Meja Peta!' : ''}`, '🔒');
+        App.render();
+      },
+
+      selectMapLandmark(pid) {
+        AudioMgr.play('click');
+        this.selectedMapLm = pid;
+        if (this.plottedLines[pid] !== undefined) {
+          this.plotAngle = this.plottedLines[pid];
+        } else if (this.lockedBearings[pid] !== undefined) {
+          this.plotAngle = this.normDeg(this.lockedBearings[pid] + 180);
+        }
+        App.render();
+      },
+
+      setPlotAngle(val) {
+        this.plotAngle = this.normDeg(Number(val) || 0);
+        const lbl = document.getElementById('triangPlotDeg');
+        if (lbl) lbl.textContent = `${Math.round(this.plotAngle)}° ${this.cardinalLabel(this.plotAngle)}`;
+        this.drawArchivalMap();
+      },
+
+      nudgePlotAngle(delta) {
+        AudioMgr.play('click');
+        this.plotAngle = this.normDeg(this.plotAngle + delta);
+        const sl = document.getElementById('triangPlotSlider');
+        if (sl) sl.value = Math.round(this.plotAngle);
+        this.setPlotAngle(this.plotAngle);
+      },
+
+      autoFillBackAzimuth() {
+        const b = this.lockedBearings[this.selectedMapLm];
+        if (b === undefined) {
+          AudioMgr.play('alert');
+          UI.toast('Kunci dulu sudut kompas titik ini di tab Kompas Lapangan!', '🧭');
+          return;
+        }
+        AudioMgr.play('card');
+        const back = this.normDeg(b + 180);
+        this.plotAngle = back;
+        const sl = document.getElementById('triangPlotSlider');
+        if (sl) sl.value = Math.round(back);
+        this.setPlotAngle(back);
+        UI.toast(`Back Azimuth = ${b}° ± 180° = ${back}°!`, '📐');
+      },
+
+      plotCurrentLine() {
+        const pid = this.selectedMapLm;
+        if (this.lockedBearings[pid] === undefined) {
+          AudioMgr.play('alert');
+          UI.toast('Bidik & kunci dulu sudut kompasnya di Tab 1 (Kompas Lapangan)!', '🧭');
+          return;
+        }
+        this.plottedLines[pid] = Math.round(this.plotAngle);
+        AudioMgr.play('card');
+        this.checkTriangulation();
+        App.render();
+      },
+
+      clearPlottedLines() {
+        AudioMgr.play('click');
+        this.plottedLines = {};
+        this.discovered = false;
+        this.hitPoint = null;
+        App.render();
+      },
+
+      zoomMap(delta) {
+        AudioMgr.play('click');
+        this.mapZoom = Math.max(0.85, Math.min(1.75, +(this.mapZoom + delta).toFixed(2)));
+        if (this.mapZoom === 1) { this.mapPanX = 0; this.mapPanY = 0; }
+        this.drawArchivalMap();
+      },
+
+      resetMapView() {
+        AudioMgr.play('click');
+        this.mapZoom = 1; this.mapPanX = 0; this.mapPanY = 0;
+        this.drawArchivalMap();
+      },
+
+      intersectRays(p1, deg1, p2, deg2) {
+        const r1 = (deg1 * Math.PI) / 180;
+        const r2 = (deg2 * Math.PI) / 180;
+        const dx1 = Math.sin(r1), dy1 = -Math.cos(r1);
+        const dx2 = Math.sin(r2), dy2 = -Math.cos(r2);
+        const det = dx1 * dy2 - dy1 * dx2;
+        if (Math.abs(det) < 0.05) return null;
+        const rx = p2.x - p1.x, ry = p2.y - p1.y;
+        const t = (rx * dy2 - ry * dx2) / det;
+        const u = (rx * dy1 - ry * dx1) / det;
+        if (t < 8 || u < 8) return null;
+        return { x: p1.x + t * dx1, y: p1.y + t * dy1 };
+      },
+
+      checkTriangulation() {
+        const ids = Object.keys(this.plottedLines);
+        if (ids.length < 2) {
+          this.discovered = false;
+          this.hitPoint = null;
+          return;
+        }
+        let bestHit = null;
+        let bestDist = Infinity;
+        for (let i = 0; i < ids.length; i++) {
+          for (let j = i + 1; j < ids.length; j++) {
+            const pA = this.pillars.find(x => x.id === ids[i]);
+            const pB = this.pillars.find(x => x.id === ids[j]);
+            if (!pA || !pB) continue;
+            const pt = this.intersectRays(
+              { x: pA.lmX, y: pA.lmY }, this.plottedLines[pA.id],
+              { x: pB.lmX, y: pB.lmY }, this.plottedLines[pB.id]
+            );
+            if (pt) {
+              const d = Math.hypot(pt.x - this.wreck.x, pt.y - this.wreck.y);
+              if (d < bestDist) { bestDist = d; bestHit = pt; }
+            }
+          }
+        }
+        this.hitPoint = bestHit;
+        if (bestHit && bestDist <= 18) {
+          if (!this.discovered) {
+            this.discovered = true;
+            AudioMgr.play('complete');
+            UI.toast('🎯 Koordinat bangkai De Eendracht terungkap! Lanjut ke Jurnal Deduksi!', '🏆');
+          }
+        } else {
+          this.discovered = false;
+          if (bestHit) UI.toast('Garis berpotongan, tapi masih meleset dari arsip. Cek Back Azimuth (+180°)!', '📐');
+        }
+      },
+
+      chooseDeduction(optId) {
+        const opt = this.deductionOptions.find(o => o.id === optId);
+        if (!opt) return;
+        this.deductionChoice = optId;
+        if (opt.ok) {
+          this.solved = true;
+          AudioMgr.play('badge');
+          if (!this.xpAwarded) {
+            this.xpAwarded = true;
+            StateMgr.addXp(35, 'Kasus Triangulasi De Eendracht Terpecahkan!');
+          }
+        } else {
+          AudioMgr.play('incorrect');
+        }
+        App.render();
+      },
+
+      resetQuest() {
+        AudioMgr.play('click');
+        this.mode = 'compass';
+        this.activePillarId = 'p12';
+        this.heading = 12;
+        this.declinationOn = false;
+        this.lockedBearings = {};
+        this.plottedLines = {};
+        this.selectedMapLm = 'p12';
+        this.plotAngle = 225;
+        this.mapZoom = 1; this.mapPanX = 0; this.mapPanY = 0;
+        this.discovered = false;
+        this.hitPoint = null;
+        this.deductionChoice = null;
+        this.solved = false;
+        App.render();
+      },
+
+      mount() {
+        this.destroy();
+        if (this.mode === 'compass') this.mountCompass();
+        else if (this.mode === 'map') this.mountMap();
+      },
+
+      /* ---- RENDERER 60FPS: PANORAMA BIDIK 360° + KOMPAS KUNINGAN PELAUT REALISTIS ---- */
+      mountCompass() {
+        const cv = document.getElementById('triangCompassCanvas');
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = cv.parentElement ? Math.max(300, cv.parentElement.clientWidth) : 360;
+        const H = 310;
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(H * dpr);
+        cv.style.width = W + 'px';
+        cv.style.height = H + 'px';
+        ctx.scale(dpr, dpr);
+
+        // Drag langsung pada panorama/kompas untuk memutar sudut bidik
+        let dragging = false, lastX = 0;
+        const getX = (ev) => ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const onDown = (ev) => { dragging = true; lastX = getX(ev); };
+        const onMove = (ev) => {
+          if (!dragging) return;
+          const x = getX(ev);
+          const dx = x - lastX;
+          lastX = x;
+          this.heading = this.normDeg(this.heading - dx * 0.48);
+          const sl = document.getElementById('triangHeadSlider');
+          if (sl) sl.value = Math.round(this.heading);
+          this.updateCompassReadoutDOM();
+        };
+        const onUp = () => { dragging = false; };
+        cv.onmousedown = onDown; cv.onmousemove = onMove; cv.onmouseup = onUp; cv.onmouseleave = onUp;
+        cv.ontouchstart = onDown; cv.ontouchmove = onMove; cv.ontouchend = onUp;
+
+        let lastTs = performance.now();
+        const step = (now) => {
+          const dt = Math.min(0.05, (now - lastTs) / 1000);
+          lastTs = now;
+          const t = now / 1000;
+          const p = this.getActivePillar();
+
+          // Fisika pegas teredam untuk jarum magnetik (berayun realistis + getaran bijih besi!)
+          const drift = (p.anomaly && !this.declinationOn) ? p.anomaly : 0;
+          const jitter = (p.anomaly && !this.declinationOn)
+            ? (Math.sin(t * 17) * 1.1 + Math.cos(t * 29) * 0.75)
+            : (Math.sin(t * 2.2) * 0.15);
+          const targetNeedle = this.normDeg(this.heading + drift + jitter);
+          const err = this.degDiff(targetNeedle, this.needleAngle);
+          this.needleVel += (err * 42 - this.needleVel * 6.8) * dt;
+          this.needleAngle = this.normDeg(this.needleAngle + this.needleVel * dt);
+
+          this.drawCompassScene(ctx, W, H, t, p);
+          this.rafId = requestAnimationFrame(step);
+        };
+        this.rafId = requestAnimationFrame(step);
+      },
+
+      drawCompassScene(ctx, W, H, t, pillar) {
+        const viewH = 112;
+        ctx.clearRect(0, 0, W, H);
+
+        // === A. PANORAMA HORIZON 360° (ATAS) ===
+        const sky = ctx.createLinearGradient(0, 0, 0, viewH * 0.72);
+        if (pillar.fog) {
+          sky.addColorStop(0, '#334155'); sky.addColorStop(0.65, '#64748B'); sky.addColorStop(1, '#CBD5E1');
+        } else {
+          sky.addColorStop(0, '#0C3B7A'); sky.addColorStop(0.6, '#2D7DD2'); sky.addColorStop(1, '#FCD38D');
+        }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, viewH);
+
+        // Laut horizon
+        const sea = ctx.createLinearGradient(0, viewH * 0.68, 0, viewH);
+        sea.addColorStop(0, pillar.fog ? '#1E3A5F' : '#0E4E88');
+        sea.addColorStop(1, '#082647');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, viewH * 0.68, W, viewH * 0.32);
+
+        // Gambar siluet 3 landmark sesuai sudut pandang 90° FOV
+        const fov = 90;
+        const horizonY = viewH * 0.70;
+        this.pillars.forEach(lm => {
+          const dDeg = this.degDiff(lm.trueBearing, this.heading);
+          if (Math.abs(dDeg) > fov * 0.65) return;
+          const x = W / 2 + (dDeg / (fov / 2)) * (W / 2);
+          const isTarget = lm.id === pillar.id;
+
+          if (lm.id === 'p12') {
+            // Siluet Gunung Api Banda + kepulan asap tipis
+            ctx.fillStyle = isTarget ? '#1E293B' : '#334155';
+            ctx.beginPath();
+            ctx.moveTo(x - 46, horizonY + 2);
+            ctx.lineTo(x - 8, horizonY - 46);
+            ctx.lineTo(x + 8, horizonY - 46);
+            ctx.lineTo(x + 48, horizonY + 2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.beginPath();
+            ctx.ellipse(x + Math.sin(t * 1.4) * 3, horizonY - 54, 14, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (lm.id === 's04') {
+            // Siluet Mercusuar Tanjung + sorot lampu berputar
+            ctx.fillStyle = '#1E293B';
+            ctx.beginPath();
+            ctx.moveTo(x - 28, horizonY + 2);
+            ctx.quadraticCurveTo(x, horizonY - 12, x + 28, horizonY + 2);
+            ctx.fill();
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fillRect(x - 4, horizonY - 40, 8, 32);
+            ctx.fillStyle = '#DC2626';
+            ctx.fillRect(x - 4, horizonY - 30, 8, 8);
+            ctx.fillStyle = '#0F172A';
+            ctx.fillRect(x - 5.5, horizonY - 44, 11, 5);
+            const pulse = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 4.5));
+            ctx.fillStyle = `rgba(254, 240, 138, ${pulse})`;
+            ctx.beginPath(); ctx.arc(x, horizonY - 41, 9, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FEF08A';
+            ctx.beginPath(); ctx.arc(x, horizonY - 41, 3, 0, Math.PI * 2); ctx.fill();
+          } else {
+            // Siluet Pulau & Karang Nailaka
+            ctx.fillStyle = '#14532D';
+            ctx.beginPath();
+            ctx.moveTo(x - 30, horizonY + 2);
+            ctx.quadraticCurveTo(x - 6, horizonY - 22, x + 30, horizonY + 2);
+            ctx.fill();
+          }
+
+          // Label kecil landmark
+          ctx.font = '800 9.5px Nunito, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = isTarget ? '#FEF08A' : 'rgba(255,255,255,0.75)';
+          ctx.fillText(lm.lmShort, x, horizonY - 52 > 14 ? horizonY - 52 : 16);
+        });
+
+        // Kabut bergerak jika Tugu S.04
+        if (pillar.fog) {
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.24)';
+          for (let f = 0; f < 3; f++) {
+            const fx = ((t * 14 + f * 130) % (W + 100)) - 50;
+            ctx.beginPath(); ctx.ellipse(fx, 44 + f * 16, 62, 16, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Pilar Tugu Triangulasi Belanda (foreground kiri bawah panorama)
+        ctx.fillStyle = '#64748B';
+        ctx.fillRect(10, viewH - 36, 26, 36);
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillRect(8, viewH - 40, 30, 6);
+        ctx.fillStyle = '#D97706';
+        ctx.fillRect(13, viewH - 28, 20, 12);
+        ctx.fillStyle = '#1E293B';
+        ctx.font = '900 8px Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pillar.code, 23, viewH - 19);
+
+        // Garis Bidik Merah (Sight Line) tepat di tengah panorama
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.92)';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(W / 2, 4); ctx.lineTo(W / 2, viewH - 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#EF4444';
+        ctx.beginPath(); ctx.moveTo(W / 2, 12); ctx.lineTo(W / 2 - 5, 3); ctx.lineTo(W / 2 + 5, 3); ctx.closePath(); ctx.fill();
+
+        // === B. KOMPAS KUNINGAN PELAUT ANTIK REALISTIS (BAWAH) ===
+        const bgGrad = ctx.createLinearGradient(0, viewH, 0, H);
+        bgGrad.addColorStop(0, '#0B1E3B');
+        bgGrad.addColorStop(1, '#162C52');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, viewH, W, H - viewH);
+
+        const cx = W / 2;
+        const cy = viewH + (H - viewH) / 2 + 4;
+        const R = Math.min(86, (H - viewH) / 2 - 10);
+
+        // Bayangan lembut di bawah badan kompas
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.58)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 7;
+        ctx.beginPath(); ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#3B2608';
+        ctx.fill();
+        ctx.restore();
+
+        // Ring gantungan kuningan kecil di atas kompas (lubber ring)
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy - R - 8, 6, 0, Math.PI * 2); ctx.stroke();
+
+        // Bezel Kuningan Antik (Multi-stop metallic sheen)
+        const brass = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+        brass.addColorStop(0, '#FFF2B2');
+        brass.addColorStop(0.22, '#D4A847');
+        brass.addColorStop(0.5, '#7E5A18');
+        brass.addColorStop(0.78, '#E6C263');
+        brass.addColorStop(1, '#4C330A');
+        ctx.beginPath(); ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
+        ctx.fillStyle = brass;
+        ctx.fill();
+
+        // Alur bevel dalam kuningan
+        const innerBrass = ctx.createLinearGradient(cx + R, cy + R, cx - R, cy - R);
+        innerBrass.addColorStop(0, '#FDE68A');
+        innerBrass.addColorStop(0.5, '#6B4A12');
+        innerBrass.addColorStop(1, '#3B2506');
+        ctx.beginPath(); ctx.arc(cx, cy, R + 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = innerBrass;
+        ctx.fill();
+
+        // 8 Sekrup paku keling kuningan realistis di bezel
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4 + Math.PI / 8;
+          const sx = cx + Math.cos(ang) * (R + 5.6);
+          const sy = cy + Math.sin(ang) * (R + 5.6);
+          ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#4A3109'; ctx.fill();
+          ctx.beginPath(); ctx.arc(sx - 0.5, sy - 0.5, 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = '#FDE68A'; ctx.fill();
+        }
+
+        // Piringan Dial Gading Antik (berputar berlawanan arah heading agar Utara sejati sesuai sudut!)
+        ctx.save();
+        ctx.translate(cx, cy);
+        const dialGrad = ctx.createRadialGradient(-R * 0.22, -R * 0.22, 4, 0, 0, R);
+        dialGrad.addColorStop(0, '#FFFDF7');
+        dialGrad.addColorStop(0.7, '#F5E7C4');
+        dialGrad.addColorStop(1, '#CFB37A');
+        ctx.beginPath(); ctx.arc(0, 0, R - 1, 0, Math.PI * 2);
+        ctx.fillStyle = dialGrad;
+        ctx.fill();
+
+        // Ring dalam dekoratif
+        ctx.strokeStyle = 'rgba(120, 82, 24, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(0, 0, R - 18, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, R - 34, 0, Math.PI * 2); ctx.stroke();
+
+        // Rotasi piringan skala 0°–360° mengikuti fisika jarum magnetik!
+        ctx.save();
+        ctx.rotate((-this.needleAngle * Math.PI) / 180);
+
+        // 72 Garis skala derajat presisi (tiap 5°, 15°, 30°)
+        for (let d = 0; d < 360; d += 5) {
+          const rad = ((d - 90) * Math.PI) / 180;
+          const isMajor = d % 30 === 0;
+          const isMed = d % 15 === 0;
+          const len = isMajor ? 9 : (isMed ? 6 : 3.5);
+          ctx.strokeStyle = d === 0 ? '#DC2626' : (isMajor ? '#1E293B' : 'rgba(51, 65, 85, 0.55)');
+          ctx.lineWidth = isMajor ? 1.6 : 0.9;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(rad) * (R - 2), Math.sin(rad) * (R - 2));
+          ctx.lineTo(Math.cos(rad) * (R - 2 - len), Math.sin(rad) * (R - 2 - len));
+          ctx.stroke();
+
+          if (isMajor) {
+            ctx.save();
+            ctx.rotate((d * Math.PI) / 180);
+            ctx.font = d % 90 === 0 ? '900 10.5px Nunito, sans-serif' : '800 7.5px Nunito, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            if (d % 90 === 0) {
+              const card = { 0: 'U', 90: 'T', 180: 'S', 270: 'B' }[d];
+              ctx.fillStyle = d === 0 ? '#DC2626' : '#0F172A';
+              ctx.fillText(card, 0, -(R - 17));
+            } else {
+              ctx.fillStyle = '#475569';
+              ctx.fillText(String(d), 0, -(R - 16));
+            }
+            ctx.restore();
+          }
+        }
+
+        // Mawar Angin 8-Arah (Compass Rose Berfaset 3D)
+        const drawStarPoints = (count, outerR, innerR, offsetRad, darkClr, lightClr) => {
+          for (let i = 0; i < count; i++) {
+            const a = offsetRad + (i * Math.PI * 2) / count - Math.PI / 2;
+            const aL = a - Math.PI / count;
+            const aR = a + Math.PI / count;
+            // Sisi terang
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(a) * outerR, Math.sin(a) * outerR);
+            ctx.lineTo(Math.cos(aR) * innerR, Math.sin(aR) * innerR);
+            ctx.closePath();
+            ctx.fillStyle = (i === 0 && offsetRad === 0) ? '#EF4444' : lightClr;
+            ctx.fill();
+            // Sisi gelap
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(a) * outerR, Math.sin(a) * outerR);
+            ctx.lineTo(Math.cos(aL) * innerR, Math.sin(aL) * innerR);
+            ctx.closePath();
+            ctx.fillStyle = (i === 0 && offsetRad === 0) ? '#991B1B' : darkClr;
+            ctx.fill();
+          }
+        };
+        drawStarPoints(4, R * 0.44, R * 0.14, Math.PI / 4, '#92400E', '#F59E0B');
+        drawStarPoints(4, R * 0.60, R * 0.16, 0, '#1E293B', '#E2E8F0');
+
+        // Jarum Magnetik Berlian Realistis (Utara Merah Krimson, Selatan Baja Gelap) + Bayangan
+        ctx.save();
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.45)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 3;
+        // Utara (Merah)
+        ctx.beginPath();
+        ctx.moveTo(0, -(R - 24));
+        ctx.lineTo(6.5, 0);
+        ctx.lineTo(0, -4);
+        ctx.closePath();
+        ctx.fillStyle = '#EF4444'; ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(0, -(R - 24));
+        ctx.lineTo(-6.5, 0);
+        ctx.lineTo(0, -4);
+        ctx.closePath();
+        ctx.fillStyle = '#991B1B'; ctx.fill();
+        // Selatan (Baja)
+        ctx.beginPath();
+        ctx.moveTo(0, R - 24);
+        ctx.lineTo(6.5, 0);
+        ctx.lineTo(0, 4);
+        ctx.closePath();
+        ctx.fillStyle = '#475569'; ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(0, R - 24);
+        ctx.lineTo(-6.5, 0);
+        ctx.lineTo(0, 4);
+        ctx.closePath();
+        ctx.fillStyle = '#0F172A'; ctx.fill();
+        ctx.restore();
+
+        ctx.restore(); // akhir rotasi piringan
+
+        // Poros kuningan mengilap di tengah jarum
+        const pinGrad = ctx.createRadialGradient(-2, -2, 1, 0, 0, 7);
+        pinGrad.addColorStop(0, '#FFFBEB');
+        pinGrad.addColorStop(0.45, '#F59E0B');
+        pinGrad.addColorStop(1, '#78350F');
+        ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = pinGrad; ctx.fill();
+
+        // Garis Bidik Tetap (Lubber Line) di puncak 12 jam
+        ctx.fillStyle = '#EF4444';
+        ctx.beginPath();
+        ctx.moveTo(0, -(R - 1));
+        ctx.lineTo(-5, -(R + 8));
+        ctx.lineTo(5, -(R + 8));
+        ctx.closePath();
+        ctx.fill();
+
+        // Efek Kilap Kaca Cembung (Curved Crystal Dome Reflection)
+        const glare = ctx.createLinearGradient(-R * 0.7, -R * 0.8, R * 0.4, R * 0.3);
+        glare.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+        glare.addColorStop(0.42, 'rgba(255, 255, 255, 0.08)');
+        glare.addColorStop(0.45, 'rgba(255, 255, 255, 0)');
+        glare.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.beginPath(); ctx.arc(0, 0, R - 2, 0, Math.PI * 2);
+        ctx.fillStyle = glare; ctx.fill();
+
+        ctx.restore();
+      },
+
+      /* ---- RENDERER MEJA PETA TRIANGULASI ARSIP (2D CANVAS + ZOOM/PAN + BUSUR + PENSIL) ---- */
+      mountMap() {
+        const cv = document.getElementById('triangMapCanvas');
+        if (!cv) return;
+        let dragging = false, lx = 0, ly = 0;
+        const getPt = (e) => e.touches ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : { x: e.clientX, y: e.clientY };
+        cv.onmousedown = cv.ontouchstart = (e) => { dragging = true; const p = getPt(e); lx = p.x; ly = p.y; };
+        cv.onmousemove = cv.ontouchmove = (e) => {
+          if (!dragging) return;
+          const p = getPt(e);
+          this.mapPanX = Math.max(-90, Math.min(90, this.mapPanX + (p.x - lx)));
+          this.mapPanY = Math.max(-70, Math.min(70, this.mapPanY + (p.y - ly)));
+          lx = p.x; ly = p.y;
+          this.drawArchivalMap();
+        };
+        cv.onmouseup = cv.onmouseleave = cv.ontouchend = () => { dragging = false; };
+        this.drawArchivalMap();
+      },
+
+      drawArchivalMap() {
+        const cv = document.getElementById('triangMapCanvas');
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = 360, H = 250;
+        const dispW = cv.parentElement ? Math.max(300, cv.parentElement.clientWidth) : 360;
+        const dispH = Math.round((dispW * H) / W);
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(H * dpr);
+        cv.style.width = dispW + 'px';
+        cv.style.height = dispH + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Latar Laut Arsip Maritim Kolonial (Biru-Sepia Halus)
+        const sea = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, 230);
+        sea.addColorStop(0, '#DCEAEF');
+        sea.addColorStop(0.65, '#BFD6E0');
+        sea.addColorStop(1, '#98B8C7');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.translate(W / 2 + this.mapPanX, H / 2 + this.mapPanY);
+        ctx.scale(this.mapZoom, this.mapZoom);
+        ctx.translate(-W / 2, -H / 2);
+
+        // Garis kisi koordinat & garis loxodrome (rhumb lines) peta arsip
+        ctx.strokeStyle = 'rgba(30, 58, 95, 0.14)';
+        ctx.lineWidth = 0.8;
+        for (let x = 30; x < W; x += 45) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 25; y < H; y += 45) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+        // Watermark mawar angin arsip di pojok kanan bawah
+        ctx.save();
+        ctx.translate(318, 212);
+        ctx.strokeStyle = 'rgba(30, 58, 95, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(0, 24); ctx.moveTo(-24, 0); ctx.lineTo(24, 0); ctx.stroke();
+        ctx.font = '900 8px Nunito, sans-serif'; ctx.fillStyle = 'rgba(30,58,95,0.45)'; ctx.textAlign = 'center';
+        ctx.fillText('U', 0, -26);
+        ctx.restore();
+
+        // Pulau-pulau Kepulauan Banda (Gaya Peta Kartografi Kolonial + Kontur Elevasi)
+        const drawIsland = (pts, fill, stroke) => {
+          ctx.beginPath();
+          pts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+          ctx.closePath();
+          ctx.fillStyle = fill; ctx.fill();
+          ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke();
+        };
+        // Pulau Gunung Api Banda (Timur Laut)
+        drawIsland([[220, 118], [234, 92], [262, 92], [276, 114], [262, 130], [232, 130]], '#E8D7AD', '#8B6B35');
+        // Pulau Banda Neira (Timur)
+        drawIsland([[278, 128], [298, 118], [312, 140], [296, 158], [274, 148]], '#DFCA97', '#8B6B35');
+        // Tanjung Mercusuar (Barat Laut)
+        drawIsland([[68, 118], [86, 94], [116, 96], [126, 118], [108, 132], [78, 130]], '#E8D7AD', '#8B6B35');
+        // Pulau Nailaka (Utara)
+        drawIsland([[162, 66], [180, 48], [198, 62], [188, 76], [166, 74]], '#E5D3A6', '#8B6B35');
+        // Karang Selatan Banda (tersembunyi samar sebelum triangulasi!)
+        ctx.strokeStyle = this.discovered ? 'rgba(220, 38, 38, 0.55)' : 'rgba(15, 76, 129, 0.25)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.ellipse(this.wreck.x, this.wreck.y, 20, 12, -0.2, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Jaringan Segitiga Titik Ukur Historis (garis tipis putus-putus antar tugu)
+        ctx.strokeStyle = 'rgba(120, 82, 24, 0.30)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(this.pillars[0].lmX, this.pillars[0].lmY);
+        ctx.lineTo(this.pillars[1].lmX, this.pillars[1].lmY);
+        ctx.lineTo(this.pillars[2].lmX, this.pillars[2].lmY);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Busur Derajat Virtual (Protractor Transparan) pada titik aktif yang dipilih
+        const selP = this.pillars.find(x => x.id === this.selectedMapLm) || this.pillars[0];
+        ctx.save();
+        ctx.translate(selP.lmX, selP.lmY);
+        ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(254, 249, 195, 0.32)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(180, 83, 9, 0.58)'; ctx.lineWidth = 1.2; ctx.stroke();
+        for (let d = 0; d < 360; d += 15) {
+          const rad = ((d - 90) * Math.PI) / 180;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(rad) * 33, Math.sin(rad) * 33);
+          ctx.lineTo(Math.cos(rad) * 38, Math.sin(rad) * 38);
+          ctx.stroke();
+        }
+        // Garis preview arah busur saat digeser
+        const prRad = (this.plotAngle * Math.PI) / 180;
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(prRad) * 210, -Math.cos(prRad) * 210); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Gambar Semua Garis Pensil Back-Azimuth yang Sudah Ditarik (Efek Goresan Pensil Grafit!)
+        Object.entries(this.plottedLines).forEach(([pid, deg]) => {
+          const p = this.pillars.find(x => x.id === pid);
+          if (!p) return;
+          const rad = (deg * Math.PI) / 180;
+          const ex = p.lmX + Math.sin(rad) * 230;
+          const ey = p.lmY - Math.cos(rad) * 230;
+          // 2 goresan pensil halus untuk tekstur grafit
+          ctx.strokeStyle = 'rgba(30, 41, 59, 0.85)';
+          ctx.lineWidth = 2.1;
+          ctx.beginPath(); ctx.moveTo(p.lmX, p.lmY); ctx.lineTo(ex, ey); ctx.stroke();
+          ctx.strokeStyle = 'rgba(180, 83, 9, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.lmX + 0.8, p.lmY + 0.8); ctx.lineTo(ex + 0.8, ey + 0.8); ctx.stroke();
+          // Label sudut di sepanjang garis
+          const mx = p.lmX + Math.sin(rad) * 54;
+          const my = p.lmY - Math.cos(rad) * 54;
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(mx - 15, my - 7, 30, 13);
+          ctx.font = '800 8.5px Nunito, sans-serif';
+          ctx.fillStyle = '#FEF08A';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${deg}°`, mx, my + 2.5);
+        });
+
+        // Gambar Pin Landmark & Kode Tugu + Elevasi
+        this.pillars.forEach(p => {
+          const plotted = this.plottedLines[p.id] !== undefined;
+          const locked = this.lockedBearings[p.id] !== undefined;
+          const isSel = p.id === this.selectedMapLm;
+          // Segitiga simbol tugu triangulasi kolonial
+          ctx.beginPath();
+          ctx.moveTo(p.lmX, p.lmY - 9);
+          ctx.lineTo(p.lmX - 8, p.lmY + 6);
+          ctx.lineTo(p.lmX + 8, p.lmY + 6);
+          ctx.closePath();
+          ctx.fillStyle = plotted ? '#10B981' : (isSel ? '#2563EB' : (locked ? '#F59E0B' : '#64748B'));
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke();
+
+          ctx.font = '800 9px Nunito, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText(`${p.code} ${p.lmShort}`, p.lmX, p.lmY - 12);
+          ctx.font = '700 7.5px Nunito, sans-serif';
+          ctx.fillStyle = '#475569';
+          ctx.fillText(p.lmElev, p.lmX, p.lmY + 15);
+        });
+
+        // Tanda Perpotongan & Penemuan Koordinat Bangkai Kapal De Eendracht!
+        if (this.hitPoint) {
+          const hx = this.hitPoint.x, hy = this.hitPoint.y;
+          ctx.beginPath(); ctx.arc(hx, hy, this.discovered ? 15 : 8, 0, Math.PI * 2);
+          ctx.fillStyle = this.discovered ? 'rgba(239, 68, 68, 0.22)' : 'rgba(245, 158, 11, 0.25)';
+          ctx.fill();
+          ctx.strokeStyle = this.discovered ? '#DC2626' : '#D97706';
+          ctx.lineWidth = 2; ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(hx - 10, hy); ctx.lineTo(hx + 10, hy);
+          ctx.moveTo(hx, hy - 10); ctx.lineTo(hx, hy + 10);
+          ctx.stroke();
+
+          if (this.discovered) {
+            ctx.fillStyle = '#991B1B';
+            ctx.fillRect(hx - 62, hy + 14, 124, 16);
+            ctx.font = '900 8.5px Nunito, sans-serif';
+            ctx.fillStyle = '#FEF08A';
+            ctx.textAlign = 'center';
+            ctx.fillText('⚓ DE EENDRACHT DITEMUKAN!', hx, hy + 25);
+          }
+        }
+
+        ctx.restore();
+
+        // Skala Peta Arsip (pojok kiri bawah)
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.fillRect(8, H - 22, 92, 15);
+        ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(14, H - 14); ctx.lineTo(44, H - 14); ctx.stroke();
+        ctx.font = '800 8px Nunito, sans-serif'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left';
+        ctx.fillText('1 Mil Laut', 50, H - 11.5);
+      },
+
+      render() {
+        const p = this.getActivePillar();
+        const lockCount = Object.keys(this.lockedBearings).length;
+        const plotCount = Object.keys(this.plottedLines).length;
+        const b = this.getEffectiveBearing();
+
+        const header = `
+          <div class="royal-banner rounded-[24px] p-4 text-white space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-star-400 text-[10px] font-black">🧭 JEJAK REMPAH • ARSIP TRIANGULASI</span>
+              <button onclick="TriangGame.resetQuest()" title="Ulangi Kasus" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-extrabold">↻ Reset</button>
+            </div>
+            <div>
+              <h3 class="font-display text-base font-bold leading-snug">Misteri Kapal Pala <i>De Eendracht</i> (Banda, 1621)</h3>
+              <p class="text-[11px] font-semibold text-white/85 leading-snug mt-0.5">
+                Bidik landmark dengan kompas pelaut, tarik garis <i>Back Azimuth</i> di peta arsip, lalu pecahkan misteri karamnya kapal!
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+              <button onclick="TriangGame.setMode('compass')"
+                class="py-2 px-1.5 rounded-xl text-[10.5px] font-extrabold transition ${this.mode === 'compass' ? 'bg-white text-royal-900 shadow' : 'bg-white/15 text-white/90 hover:bg-white/25'}">
+                1. Kompas (${lockCount}/2+)
+              </button>
+              <button onclick="TriangGame.setMode('map')"
+                class="py-2 px-1.5 rounded-xl text-[10.5px] font-extrabold transition ${this.mode === 'map' ? 'bg-white text-royal-900 shadow' : 'bg-white/15 text-white/90 hover:bg-white/25'}">
+                2. Peta (${plotCount}/2+)
+              </button>
+              <button onclick="TriangGame.setMode('logbook')"
+                class="py-2 px-1.5 rounded-xl text-[10.5px] font-extrabold transition ${this.mode === 'logbook' ? 'bg-white text-royal-900 shadow' : 'bg-white/15 text-white/90 hover:bg-white/25'}">
+                3. Deduksi ${this.solved ? '✅' : (this.discovered ? '🔓' : '📜')}
+              </button>
+            </div>
+          </div>
+        `;
+
+        if (this.mode === 'compass') {
+          return `
+            <div class="space-y-3 animate-enter">
+              ${header}
+              <div class="soft-card rounded-[24px] p-3.5 space-y-3">
+                <!-- Pilih Tugu Triangulasi Belanda -->
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${this.pillars.map(st => {
+                    const act = st.id === p.id;
+                    const locked = this.lockedBearings[st.id] !== undefined;
+                    return `
+                      <button onclick="TriangGame.selectPillar('${st.id}')"
+                        class="p-2 rounded-xl border text-center transition ${act ? 'bg-cobalt-50 border-cobalt-500 text-royal-900' : 'bg-surface border-transparent text-ink-600'}">
+                        <div class="text-[10.5px] font-black">${locked ? '✅' : '🗿'} ${st.code}</div>
+                        <div class="text-[9.5px] font-bold truncate">${st.lmShort}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Canvas Panorama 360° + Kompas Kuningan Antik 60fps -->
+                <div class="relative rounded-[18px] overflow-hidden border-2 border-[#B48A3B]/45 bg-[#0B1E3B] shadow-inner">
+                  <canvas id="triangCompassCanvas" class="block w-full cursor-grab active:cursor-grabbing touch-none"></canvas>
+                  <div class="absolute top-2 right-2 bg-ink-900/80 backdrop-blur-sm text-star-400 px-2.5 py-1 rounded-xl border border-amber-400/40 text-xs font-black tracking-wider">
+                    <span id="triangBearingReadout">${String(b).padStart(3, '0')}° ${this.cardinalLabel(b)}</span>
+                  </div>
+                  ${p.anomaly ? `
+                    <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-lg text-[9.5px] font-extrabold ${this.declinationOn ? 'bg-emerald-500/90 text-white' : 'bg-rose-500/90 text-white animate-pulse'}">
+                      ${this.declinationOn ? '✓ Deklinasi −6° Terkoreksi' : '🧲 Anomali Bijih Besi (+6°)'}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Kontrol Putar Presisi & Koreksi Deklinasi -->
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2">
+                    <button onclick="TriangGame.nudgeHeading(-1)" class="px-2.5 py-1.5 rounded-xl bg-surface hover:bg-cobalt-50 text-xs font-black text-ink-900 shrink-0">◀ −1°</button>
+                    <input id="triangHeadSlider" type="range" min="0" max="359" value="${Math.round(this.heading)}"
+                      oninput="TriangGame.setHeading(this.value)" class="flex-1 accent-amber-600" />
+                    <button onclick="TriangGame.nudgeHeading(1)" class="px-2.5 py-1.5 rounded-xl bg-surface hover:bg-cobalt-50 text-xs font-black text-ink-900 shrink-0">+1° ▶</button>
+                  </div>
+
+                  <div class="p-2.5 rounded-2xl bg-star-50 border border-star-100 text-[11px] font-bold text-amber-900 leading-snug">
+                    🎯 <b>${p.name} (${p.elev}):</b> ${p.hint}
+                  </div>
+
+                  <div class="flex gap-2">
+                    ${p.anomaly ? `
+                      <button onclick="TriangGame.toggleDeclination()"
+                        class="px-3 py-2.5 rounded-2xl text-[11px] font-extrabold border transition shrink-0 ${this.declinationOn ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : 'bg-amber-50 border-amber-400 text-amber-900'}">
+                        ${this.declinationOn ? '✅ Deklinasi −6°' : '⚙️ Koreksi −6°'}
+                      </button>
+                    ` : ''}
+                    <button onclick="TriangGame.lockBearing()" class="btn-cobalt flex-1 py-2.5 rounded-2xl text-xs">
+                      🔒 Kunci Sudut Bearing
+                    </button>
+                  </div>
+
+                  ${lockCount >= 2 ? `
+                    <button onclick="TriangGame.setMode('map')" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs shadow transition">
+                      🗺️ Lanjut ke Meja Peta Triangulasi (${lockCount} Sudut Siap) →
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (this.mode === 'map') {
+          const selP = this.pillars.find(x => x.id === this.selectedMapLm) || this.pillars[0];
+          const lockedVal = this.lockedBearings[selP.id];
+          return `
+            <div class="space-y-3 animate-enter">
+              ${header}
+              <div class="soft-card rounded-[24px] p-3.5 space-y-3">
+                <!-- Meja Peta Arsip 2D Interaktif -->
+                <div class="relative rounded-[18px] overflow-hidden border-2 border-[#8B6B35]/50 bg-[#BFD6E0]">
+                  <canvas id="triangMapCanvas" class="block w-full cursor-grab active:cursor-grabbing touch-none"></canvas>
+                  <div class="absolute top-2 right-2 flex flex-col gap-1">
+                    <button onclick="TriangGame.zoomMap(0.25)" class="w-7 h-7 rounded-lg bg-white/90 text-ink-900 font-black text-xs shadow">+</button>
+                    <button onclick="TriangGame.zoomMap(-0.25)" class="w-7 h-7 rounded-lg bg-white/90 text-ink-900 font-black text-xs shadow">−</button>
+                    <button onclick="TriangGame.resetMapView()" class="w-7 h-7 rounded-lg bg-white/90 text-ink-900 font-black text-[10px] shadow">↺</button>
+                  </div>
+                </div>
+
+                <!-- Pilih Titik Acuan di Peta -->
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${this.pillars.map(st => {
+                    const isSel = st.id === selP.id;
+                    const lck = this.lockedBearings[st.id];
+                    const plt = this.plottedLines[st.id];
+                    return `
+                      <button onclick="TriangGame.selectMapLandmark('${st.id}')"
+                        class="p-2 rounded-xl border text-center transition ${isSel ? 'bg-cobalt-50 border-cobalt-500 text-royal-900' : 'bg-surface border-transparent text-ink-600'}">
+                        <div class="text-[10px] font-black">${plt !== undefined ? '✏️' : (lck !== undefined ? '📍' : '🔒')} ${st.code}</div>
+                        <div class="text-[9.5px] font-bold truncate">${lck !== undefined ? `Kompas ${lck}°` : 'Belum dibidik'}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Busur Derajat & Tarik Garis Pensil (Back Azimuth) -->
+                <div class="bg-surface rounded-2xl p-3 space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold">
+                    <span class="text-ink-900">📐 Busur ${selP.lmShort} (Back Azimuth)</span>
+                    <span id="triangPlotDeg" class="text-cobalt-600 font-black">${Math.round(this.plotAngle)}° ${this.cardinalLabel(this.plotAngle)}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="TriangGame.nudgePlotAngle(-1)" class="px-2 py-1 rounded-lg bg-white text-[11px] font-black border border-[#DCE5F5]">−1°</button>
+                    <input id="triangPlotSlider" type="range" min="0" max="359" value="${Math.round(this.plotAngle)}"
+                      oninput="TriangGame.setPlotAngle(this.value)" class="flex-1 accent-cobalt-600" />
+                    <button onclick="TriangGame.nudgePlotAngle(1)" class="px-2 py-1 rounded-lg bg-white text-[11px] font-black border border-[#DCE5F5]">+1°</button>
+                  </div>
+                  <div class="flex gap-2 pt-0.5">
+                    <button onclick="TriangGame.autoFillBackAzimuth()" class="btn-soft px-3 py-2 rounded-xl text-[10.5px] shrink-0">
+                      📐 ${lockedVal !== undefined ? `${lockedVal}°±180°` : 'Isi Otomatis'}
+                    </button>
+                    <button onclick="TriangGame.plotCurrentLine()" class="btn-cobalt flex-1 py-2 rounded-xl text-xs">
+                      ✏️ Tarik Garis Pensil
+                    </button>
+                    ${plotCount > 0 ? `<button onclick="TriangGame.clearPlottedLines()" class="px-2.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-[10.5px] font-extrabold">Hapus</button>` : ''}
+                  </div>
+                </div>
+
+                ${this.discovered ? `
+                  <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-2 animate-pop">
+                    <p class="text-xs font-black text-emerald-900">🎯 Koordinat Terungkap: ${this.wreck.coord} (${this.wreck.site})</p>
+                    <p class="text-[11px] font-semibold text-emerald-800 leading-snug">Perpotongan garis Back Azimuth tepat mengarah ke bangkai Kapal <b>De Eendracht</b> dengan 120 karung pala masih utuh!</p>
+                    <button onclick="TriangGame.setMode('logbook')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">
+                      📜 Buka Jurnal Deduksi & Pecahkan Kasus →
+                    </button>
+                  </div>
+                ` : `
+                  <p class="text-[10.5px] font-semibold text-ink-600 leading-snug">
+                    💡 <b>Rumus Back Azimuth:</b> Jika sudut bidik kompas &lt; 180°, tambah 180° (misal 45° → 225°). Jika ≥ 180°, kurangi 180° (misal 310° → 130°). Tarik minimal 2 garis hingga berpotongan!
+                  </p>
+                `}
+              </div>
+            </div>
+          `;
+        }
+
+        /* TAB 3: JURNAL DEDUKSI (Lore, Arsip & Teka-Teki Eliminasi) */
+        const chosenOpt = this.deductionOptions.find(o => o.id === this.deductionChoice);
         return `
-          <div class="soft-card rounded-[24px] p-4 space-y-3.5">
-            <div class="relative h-[230px] rounded-[18px] overflow-hidden border border-[#DCE5F5] bg-[#082749]">
-              <div id="simMapM4" class="w-full h-full z-0"></div>
-              <div class="absolute top-2.5 left-2.5 z-[500] flex gap-1 bg-ink-900/75 backdrop-blur-md p-1 rounded-xl border border-white/20">
-                <button onclick="MechSim.set('m4', 'mapStyle', 'satellite')" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${s.mapStyle === 'satellite' ? 'bg-cobalt-500 text-white' : 'text-white/80'}">🛰️ Satelit</button>
-                <button onclick="MechSim.set('m4', 'mapStyle', 'ocean')" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${s.mapStyle === 'ocean' ? 'bg-cobalt-500 text-white' : 'text-white/80'}">🌊 Laut</button>
-              </div>
-              <div class="absolute bottom-2.5 left-2.5 z-[500] bg-ink-900/80 backdrop-blur-md text-white px-2.5 py-1 rounded-xl text-[10px] font-extrabold border border-white/15">
-                🔎 Validitas Triangulasi: <span class="${validity >= 70 ? 'text-emerald-400' : 'text-amber-300'}">${validity}%</span>
-              </div>
-            </div>
+          <div class="space-y-3 animate-enter">
+            ${header}
+            <div class="soft-card rounded-[24px] p-4 space-y-3.5">
+              <div class="space-y-2">
+                <p class="text-xs font-extrabold text-ink-900">📂 Dokumen Arsip Kolonial & Catatan Kompas</p>
+                <div class="bg-surface p-3 rounded-2xl text-[11px] font-semibold text-ink-600 space-y-1 leading-relaxed">
+                  <p><b class="text-ink-900">📜 Surat Muatan VOC (1621):</b> Kapal <i>De Eendracht</i> membawa 120 karung pala & 40 peti fuli dari Kepulauan Banda.</p>
+                  <p><b class="text-ink-900">🧭 Jurnal Nakhoda Terakhir:</b> “Gunung Api Banda pada 45° Timur Laut, Mercusuar Tanjung pada 310° Barat Laut.”</p>
+                  <p><b class="text-ink-900">🧲 Catatan Survei Deklinasi:</b> “Tanjung Besi (Tugu S.04) berkabut dan kaya pasir bijih besi; jarum kompas menyimpang +6° ke timur, wajib koreksi −6°.”</p>
+                </div>
 
-            <div class="grid grid-cols-2 gap-1.5">
-              ${catalog.map(c => {
-                const on = s.sources.includes(c.id);
-                return `
-                  <button onclick="MechSim.toggleM4Source('${c.id}')"
-                    class="text-left px-2.5 py-2 rounded-xl border text-[10.5px] font-extrabold transition ${on ? 'bg-cobalt-50 border-cobalt-500 text-royal-900' : 'bg-surface border-transparent text-ink-600'}">
-                    ${on ? '☑' : '☐'} ${c.label}
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  ${this.pillars.map(st => `
+                    <div class="p-2 rounded-xl bg-cobalt-50/70 border border-cobalt-100">
+                      <p class="text-[10px] font-black text-royal-900">${st.code}</p>
+                      <p class="text-[10px] font-bold text-cobalt-600">${this.lockedBearings[st.id] !== undefined ? `Bidik ${this.lockedBearings[st.id]}°` : '—'}</p>
+                      <p class="text-[9.5px] font-semibold text-ink-400">${this.plottedLines[st.id] !== undefined ? `Garis ${this.plottedLines[st.id]}°` : 'Belum plot'}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              ${!this.discovered ? `
+                <div class="p-4 rounded-2xl bg-star-50 border border-star-100 text-center space-y-2">
+                  <p class="text-xs font-extrabold text-amber-900">🔒 Deduksi Akhir Terkunci</p>
+                  <p class="text-[11px] font-semibold text-amber-800">Temukan dulu koordinat bangkai kapal dengan menarik minimal 2 garis Back Azimuth yang berpotongan di <b>Meja Peta</b>.</p>
+                  <button onclick="TriangGame.setMode('${lockCount < 2 ? 'compass' : 'map'}')" class="btn-cobalt px-4 py-2 rounded-xl text-xs">
+                    ${lockCount < 2 ? '🧭 Ke Kompas Lapangan' : '🗺️ Ke Meja Peta Triangulasi'}
                   </button>
-                `;
-              }).join('')}
-            </div>
+                </div>
+              ` : `
+                <div class="space-y-2.5 pt-1 border-t border-[#EDF2FA]">
+                  <p class="text-xs font-extrabold text-ink-900">🔎 Teka-Teki Eliminasi: Apa penyebab karamnya <i>De Eendracht</i> di ${this.wreck.site}?</p>
+                  ${this.deductionOptions.map(opt => {
+                    const isPick = this.deductionChoice === opt.id;
+                    let cls = 'bg-surface border-transparent hover:border-cobalt-400';
+                    if (isPick) cls = opt.ok ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-400';
+                    return `
+                      <button onclick="TriangGame.chooseDeduction('${opt.id}')"
+                        class="w-full text-left p-3 rounded-2xl border-2 transition space-y-0.5 ${cls}">
+                        <p class="text-xs font-extrabold text-ink-900">${isPick ? (opt.ok ? '✅ ' : '❌ ') : '• '}${opt.title}</p>
+                        <p class="text-[10.5px] font-semibold text-ink-600 leading-snug">${opt.desc}</p>
+                      </button>
+                    `;
+                  }).join('')}
 
-            <div class="grid grid-cols-4 gap-1">
-              ${steps.map(st => `
-                <button onclick="MechSim.set('m4', 'step', ${st.n})"
-                  class="py-2 px-1 rounded-xl text-[9.5px] font-extrabold transition ${s.step === st.n ? 'bg-royal-800 text-white shadow-sm' : 'bg-surface text-ink-600'}">
-                  ${st.n}. ${st.name.split(' ')[0]}
-                </button>
-              `).join('')}
-            </div>
+                  ${chosenOpt ? `
+                    <div class="p-3.5 rounded-2xl text-xs font-bold leading-relaxed ${chosenOpt.ok ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+                      ${chosenOpt.fb}
+                    </div>
+                  ` : ''}
 
-            <div class="p-3 rounded-2xl bg-cobalt-50 border border-cobalt-100 text-[11px] font-semibold text-royal-900 leading-relaxed space-y-1">
-              <p class="font-black text-cobalt-600">Tahap ${cur.n}: ${cur.name}</p>
-              <div>${cur.desc}</div>
+                  ${this.solved ? `
+                    <div class="royal-banner rounded-2xl p-4 text-white text-center space-y-2 animate-pop">
+                      <p class="text-[10px] font-extrabold uppercase tracking-wider text-star-400">KASUS TRIANGULASI SELESAI (+35 XP)</p>
+                      <p class="font-display text-lg font-bold">🏆 Ahli Kartografi & Detektif Arsip!</p>
+                      <button onclick="TriangGame.resetQuest()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold">🔄 Main Ulang Kasus</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `}
             </div>
           </div>
         `;
@@ -4085,6 +5153,7 @@
 
         MapMgr.destroy();
         MechSim.destroyCanvas();
+        TriangGame.destroy();
         VideoMgr.stopAll();
 
         if (d.screen === 'splash') {
@@ -5321,12 +6390,12 @@
               pct: aPct
             },
             {
-              id: 'triangulasi', icon: 'map', bg: 'bg-emerald-50', bar: 'bg-emerald-500',
-              tag: 'Peta Satelit',
-              title: 'Peta Triangulasi & 4 Tahap',
-              desc: 'Hubungkan 4 situs bukti sejarah di peta satelit Nusantara.',
-              foot: 'Heuristik • Kritik Sumber • Interpretasi • Historiografi',
-              pct: 100
+              id: 'triangulasi', icon: 'compass', bg: 'bg-emerald-50', bar: 'bg-emerald-500',
+              tag: TriangGame.solved ? 'Terpecahkan 🏆' : 'Game Deduksi',
+              title: 'Jejak Rempah: Arsip Triangulasi',
+              desc: 'Bidik kompas pelaut antik, tarik garis Back Azimuth di peta & temukan kapal De Eendracht!',
+              foot: 'Kompas 360° • Deklinasi Magnetik • +35 XP',
+              pct: TriangGame.solved ? 100 : (TriangGame.discovered ? 70 : Math.min(50, Object.keys(TriangGame.lockedBearings).length * 25))
             },
             {
               id: 'kuis', icon: 'quiz', bg: 'bg-star-50', bar: 'bg-amber-500',
@@ -5380,7 +6449,7 @@
 
         const meta = {
           arsip:       { title: `Detektif Arsip (${CONTENT.archiveCases.length} Kasus)`, icon: 'detective' },
-          triangulasi: { title: 'Peta Triangulasi Arsip', icon: 'map' },
+          triangulasi: { title: 'Arsip Triangulasi', icon: 'compass' },
           kuis:        { title: `Kuis HOTS (${CONTENT.quiz.length} Soal)`, icon: 'quiz' }
         }[sub] || { title: 'Detektif', icon: 'detective' };
 
