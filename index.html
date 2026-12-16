@@ -330,23 +330,23 @@
       <!-- Injected dynamically -->
     </nav>
 
-    <!-- Toast Notification -->
-    <div id="toastWrap" class="pointer-events-none absolute bottom-20 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 w-[88%] max-w-[360px]">
+    <!-- Toast Notification (Fixed di Viewport agar Selalu Terlihat saat Scroll) -->
+    <div id="toastWrap" class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-[1300] opacity-0 translate-y-3 transition-all duration-300 w-[88%] max-w-[380px]">
       <div class="bg-royal-900/95 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center justify-center gap-2 text-xs font-extrabold">
         <span id="toastIcon">⭐</span>
         <span id="toastMsg" class="truncate">Notifikasi</span>
       </div>
     </div>
 
-    <!-- Custom In-App Modal Sheet (Menggantikan alert/confirm) -->
-    <div id="modalBackdrop" class="hidden absolute inset-0 z-50 bg-ink-900/40 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-3 sm:p-5" onclick="UI.closeModal(event)">
-      <div class="bg-white w-full max-h-[86%] rounded-[28px] p-5 sm:p-6 overflow-y-auto no-scrollbar shadow-2xl border border-[#E6EDF9] animate-enter" onclick="event.stopPropagation()">
+    <!-- Custom In-App Modal Sheet (Fixed Viewport + z-index di Atas Peta Leaflet) -->
+    <div id="modalBackdrop" class="hidden fixed inset-0 z-[1200] bg-ink-900/50 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-3 sm:p-5" onclick="UI.closeModal(event)">
+      <div class="bg-white w-full max-w-[430px] max-h-[86vh] rounded-[28px] p-5 sm:p-6 overflow-y-auto no-scrollbar shadow-2xl border border-[#E6EDF9] animate-enter" onclick="event.stopPropagation()">
         <div id="modalContent"></div>
       </div>
     </div>
 
     <!-- Right Slide-Over Side Menu (Daftar Materi & Daftar 6 Bandar) -->
-    <div id="sideMenuBackdrop" class="hidden absolute inset-0 z-40 bg-ink-900/45 backdrop-blur-[2px] flex justify-end" onclick="UI.closeSideMenu(event)">
+    <div id="sideMenuBackdrop" class="hidden fixed inset-0 z-[1100] bg-ink-900/45 backdrop-blur-[2px] flex justify-end" onclick="UI.closeSideMenu(event)">
       <aside id="sideMenuPanel" class="bg-white w-[84%] max-w-[355px] h-full shadow-2xl border-l border-[#E6EDF9] flex flex-col animate-slide-right" onclick="event.stopPropagation()">
         <div id="sideMenuContent" class="flex-1 flex flex-col min-h-0"></div>
       </aside>
@@ -492,6 +492,11 @@
             'Hall, Kenneth R. A History of Early Southeast Asia: Maritime Trade and Societal Development, 100–1500. Rowman & Littlefield, 2011.',
             'Kemendikbudristek. Buku Siswa Sejarah untuk SMA/MA Kelas X (Kurikulum Merdeka).'
           ],
+          videos: [
+            { id: 'fj2xxbx_OHQ', tag: 'Jalur Rempah', title: 'Perjalanan Jalur Rempah Nusantara', channel: 'Jalur Rempah RI (Kemendikbudristek)', desc: 'Gambaran besar posisi Nusantara sebagai persimpangan jalur pelayaran dunia.' },
+            { id: '6NjBnFjW0CY', tag: 'Angin Muson', title: 'Angin Muson Barat & Timur di Indonesia', channel: 'oceanografyi', desc: 'Mekanisme bergantinya arah angin muson setiap 6 bulan yang mengatur jadwal pelaut.' },
+            { id: '7zv-Je1KhBo', tag: 'Posisi Silang', title: 'Posisi Strategis Indonesia sebagai Poros Maritim Dunia', channel: 'Portal Sekolah', desc: 'Kenapa letak antara 2 benua & 2 samudra melahirkan bandar transit yang ramai.' }
+          ],
           challenges: [
             {
               q: 'Bulan terbaik berangkat dari Gresik menuju Kepulauan Banda dengan dorongan angin muson adalah...',
@@ -589,6 +594,11 @@
             'Andaya, Leonard Y. The World of Maluku: Eastern Indonesia in the Early Modern Period. Honolulu: University of Hawai\'i Press, 1993.',
             'Kemendikbudristek. Materi dan publikasi program Jalur Rempah (Direktorat Jenderal Kebudayaan).'
           ],
+          videos: [
+            { id: '5-B8PK3iH8s', tag: 'Emas Hijau', title: 'Pala Lebih Mahal dari Emas? Rempah yang Mengubah Dunia', channel: 'Ungkap Nusantara', desc: 'Alasan rempah Maluku jadi komoditas paling diburu di pasar global.' },
+            { id: 'Wg-iB-ad9q8', tag: 'Komoditas', title: 'Kenapa Cengkih & Pala Indonesia Begitu Berharga?', channel: 'Rava EduPedia', desc: 'Asal-usul cengkeh, pala, rantai distribusi panjang, dan perdagangan antarpulau.' },
+            { id: 'gEeK_IKp3hQ', tag: 'Monopoli VOC', title: 'Tragedi Banda 1621: Monopoli Pala oleh VOC', channel: 'Sarjana Sejarah', desc: 'Perubahan historis dari niaga terbuka ke monopoli bersenjata di Kepulauan Banda.' }
+          ],
           challenges: [
             {
               q: 'Mengapa beras Jawa menjadi komoditas barter yang sangat penting saat berlayar ke Maluku?',
@@ -664,6 +674,11 @@
             'Manguin, Pierre-Yves. Kajian teknologi perkapalan Asia Tenggara dan kapal jong (Journal of Southeast Asian Studies & EFEO).',
             'Lombard, Denys. Nusa Jawa: Silang Budaya. Jakarta: Gramedia Pustaka Utama.',
             'Lapian, Adrian B. Orang Laut, Bajak Laut, Raja Laut: Sejarah Kawasan Laut Sulawesi Abad XIX. Jakarta: Komunitas Bambu.'
+          ],
+          videos: [
+            { id: '7MLBAU-qVAQ', tag: 'Kapal Jong', title: 'Jong Jawa — Pelayaran Kapal Raksasa Nusantara', channel: 'Portal Sangkala', desc: 'Mengenal konstruksi papan berlapis pasak kayu & daya angkut kapal jong.' },
+            { id: 'GYYH9VA65zw', tag: 'Hukum Laut', title: 'Amanna Gappa: Peletak Hukum Maritim Nusantara', channel: 'Tongkrongan Ilmu', desc: 'Aturan pelayaran, kerja sama nakhoda, dan tata kelola laut tradisi Bugis-Wajo.' },
+            { id: 'WpvTQgdHtrU', tag: 'Lingua Franca', title: 'Bahasa Melayu sebagai Lingua Franca Asia Tenggara', channel: 'Edushare', desc: 'Bagaimana bahasa Melayu menyatukan pedagang lintas bangsa & melahirkan akulturasi.' }
           ],
           challenges: [
             {
@@ -744,6 +759,12 @@
             'Kuntowijoyo. Pengantar Ilmu Sejarah. Yogyakarta: Tiara Wacana.',
             'Pires, Tomé. The Suma Oriental of Tomé Pires. Terj. Armando Cortesão. London: Hakluyt Society, 1944.',
             'Flecker, Michael. Kajian kapal karam Belitung (Tang Shipwreck) & Cirebon (International Journal of Nautical Archaeology).'
+          ],
+          videos: [
+            { id: 'ddIGaJBvWXM', tag: 'Ilmu Sejarah', title: 'Diakronis & Sinkronis dalam Sejarah Kelas X', channel: 'Khatulistiwa Studio', desc: 'Memahami konsep berpikir sejarah, kronologi, dan tahapan penelitian sejarah.' },
+            { id: '4FDd4nOHK7k', tag: 'Borobudur', title: 'Kapal Samudraraksa: Replika Relief Borobudur', channel: 'IndonesiaKaya', desc: 'Kisah nyata pelayaran replika kapal bercadik dari relief Candi Borobudur ke Afrika.' },
+            { id: 'WEG2DrzhcwQ', tag: 'Arkeologi', title: 'Kapal Karam Cirebon: Jejak Kejayaan Maritim Nusantara', channel: 'Majalah Sejarah Indonesia', desc: 'Bukti primer arkeologis jaringan perdagangan Tiongkok, Asia Barat, dan Laut Jawa.' },
+            { id: 'GDK_yfWxsHQ', tag: 'Prasasti', title: 'Prasasti Kedukan Bukit: Awal Berdirinya Sriwijaya', channel: 'Legenda Kerajaan Nusantara', desc: 'Sumber tertulis epigrafi 682 M yang melengkapi triangulasi sejarah maritim.' }
           ],
           challenges: [
             {
@@ -827,14 +848,46 @@
       },
 
       ports: [
-        { id: 'barus', name: 'Barus', region: 'Pesisir Barat Sumatra Utara', lat: 2.0086, lng: 98.4019, icon: '🌿', vibe: 'Bandar parfum dan wewangian dunia', geo: 'Pesisir barat Sumatra Utara yang menghadap langsung Samudra Hindia.', goods: 'Kapur Barus & Kemenyan', role: 'Bandar tua penghasil kapur barus dan kemenyan. Temuan arkeologi di kawasan Lobu Tua, termasuk prasasti beraksara Tamil, menunjukkan hubungan dengan pedagang dari Asia Selatan.', funFact: 'Temuan prasasti beraksara Tamil di Lobu Tua membuktikan Barus sudah lama terhubung dengan pedagang Asia Selatan!', naraNote: '“Vibe Barus itu bandar parfum dan wewangian dunia—aroma kapur barus & kemenyannya dicari lintas samudra!”', links: 'Terhubung dengan pedagang Asia Selatan, Samudra Hindia, dan Bandar Malaka.' },
-        { id: 'malaka', name: 'Bandar Malaka', region: 'Selat Malaka', lat: 2.1896, lng: 102.2501, icon: '⚓', vibe: 'Bandara internasional hub-nya Asia Tenggara', geo: 'Pusat transit paling strategis di jalur sempit Selat Malaka tempat bertemunya kapal barat dan timur.', goods: 'Transit Rempah, Tekstil India, Sutra & Keramik', role: 'Kesultanan Malaka berkembang pada abad ke-15 dan ditaklukkan Portugis pada 1511. Pedagang dari berbagai bangsa tinggal dan bertransaksi di sini.', funFact: 'Menurut catatan Tomé Pires, di Malaka ada empat syahbandar yang masing-masing mengurusi pedagang dari wilayah tertentu!', naraNote: '“Malaka itu vibe-nya bandara internasional hub-nya Asia Tenggara—kapal dari India, Arab, Tiongkok, dan Nusantara kumpul di sini!”', links: 'Menghubungkan Barus, Banten, Gresik, Makassar, hingga India, Arab, dan Tiongkok.' },
-        { id: 'banten', name: 'Bandar Banten', region: 'Pesisir Barat Jawa', lat: -6.0461, lng: 106.1539, icon: '🌶️', vibe: 'Kota lada yang naik daun', geo: 'Pesisir barat Jawa dekat Selat Sunda, jalur alternatif strategis ketika Malaka dikuasai Portugis.', goods: 'Lada, Beras, & Hasil Bumi Jawa Barat', role: 'Pusat perdagangan lada yang berkembang pesat bersama Kesultanan Banten sejak abad ke-16.', funFact: 'Setelah Malaka jatuh ke Portugis pada 1511, Selat Sunda dan Bandar Banten langsung jadi jalur alternatif favorit pedagang!', naraNote: '“Vibe Banten: kota lada yang naik daun—posisi dekat Selat Sunda bikin bandar ini melejit di abad ke-16!”', links: 'Terhubung dengan Sumatra, Gresik, dan jalur Samudra Hindia lewat Selat Sunda.' },
-        { id: 'gresik', name: 'Bandar Gresik', region: 'Pesisir Utara Jawa Timur', lat: -7.1566, lng: 112.6555, icon: '🌾', vibe: 'Pelabuhan logistik dan penghubung barat-timur', geo: 'Pesisir utara Jawa Timur di tepian Laut Jawa dengan akses kuat ke lumbung padi Jawa.', goods: 'Beras Jawa, Hasil Bumi, & Kain', role: 'Bandar penting di Laut Jawa yang menghubungkan beras dan hasil bumi Jawa dengan pedagang rempah dari timur. Gresik juga terkait dengan perkembangan Islam di Jawa.', funFact: 'Beras Jawa dari Gresik menopang bandar-bandar lain yang kurang lahan pertanian, termasuk Kepulauan Maluku!', naraNote: '“Vibe Gresik: pelabuhan logistik dan penghubung barat-timur—titik start ekspedisi kapal jong kita ke Banda!”', links: 'Menghubungkan lumbung beras Jawa dengan Makassar, Malaka, dan Kepulauan Maluku.' },
-        { id: 'makassar', name: 'Makassar / Somba Opu', region: 'Sulawesi Selatan', lat: -5.1882, lng: 119.4063, icon: '🧭', vibe: 'Kota niaga terbuka dengan pelaut tangguh', geo: 'Berada di jalur tengah Sulawesi Selatan yang strategis sebagai bandar singgah menuju Maluku.', goods: 'Transit Beras, Kain, & Rempah Timur', role: 'Pusat niaga Kerajaan Gowa-Tallo pada abad ke-16 sampai ke-17 yang terkenal terbuka bagi pedagang berbagai bangsa. Kekuatan ini melemah setelah Perjanjian Bongaya (1667) dan jatuhnya Somba Opu (1669).', funFact: 'Tradisi maritim Bugis-Wajo di Sulawesi Selatan juga melahirkan Hukum Laut Amanna Gappa sekitar abad ke-17!', naraNote: '“Vibe Makassar / Somba Opu: kota niaga terbuka dengan pelaut tangguh—tempat ideal isi bekal & cek rute!”', links: 'Jembatan maritim utama antara Gresik/Banten di barat dan Ternate–Tidore–Banda di timur.' },
-        { id: 'maluku', name: 'Ternate, Tidore & Banda', region: 'Kepulauan Maluku', lat: -4.5250, lng: 129.8965, icon: '🌰', vibe: 'Ground zero emas hijau', geo: 'Gugusan pulau di Maluku dan Laut Banda yang menjadi habitat asli rempah paling dicari dunia.', goods: 'Cengkeh (Ternate, Tidore, Makian, Moti, Bacan) & Pala-Fuli (Banda)', role: 'Sumber cengkeh (Ternate, Tidore, dan pulau sekitarnya) serta pala dan fuli (Kepulauan Banda). Inilah "dapur" rempah dunia.', funFact: 'Di Kepulauan Banda, keputusan penting diambil oleh Dewan Orang Kaya (musyawarah tokoh setempat), bukan satu raja tunggal!', naraNote: '“Vibe Ternate, Tidore & Banda: ground zero emas hijau—inilah dapur rempah dunia yang jadi tujuan akhir kita!”', links: 'Pemasok utama cengkeh, pala, dan fuli ke Makassar, Gresik, Malaka, hingga pasar global.' }
+        { id: 'barus', name: 'Barus', region: 'Pesisir Barat Sumatra Utara', lat: 2.0086, lng: 98.4019, icon: '🌿', vibe: 'Bandar parfum dan wewangian dunia', geo: 'Pesisir barat Sumatra Utara yang menghadap langsung Samudra Hindia.', goods: 'Kapur Barus & Kemenyan', role: 'Bandar tua penghasil kapur barus dan kemenyan. Temuan arkeologi di kawasan Lobu Tua, termasuk prasasti beraksara Tamil, menunjukkan hubungan dengan pedagang dari Asia Selatan.', funFact: 'Temuan prasasti beraksara Tamil di Lobu Tua membuktikan Barus sudah lama terhubung dengan pedagang Asia Selatan!', naraNote: '“Vibe Barus itu bandar parfum dan wewangian dunia—aroma kapur barus & kemenyannya dicari lintas samudra!”', links: 'Terhubung dengan pedagang Asia Selatan, Samudra Hindia, dan Bandar Malaka.', video: { id: 'k8Qoj_QGkyE', tag: 'Bandar Barus', title: 'Kapur Barus Seharga Emas dari Pelabuhan Kuno Sumatra', channel: 'Lembar Waktu', desc: 'Mengenal kejayaan Barus & Lobu Tua sebagai pusat wewangian dunia.' } },
+        { id: 'malaka', name: 'Bandar Malaka', region: 'Selat Malaka', lat: 2.1896, lng: 102.2501, icon: '⚓', vibe: 'Bandara internasional hub-nya Asia Tenggara', geo: 'Pusat transit paling strategis di jalur sempit Selat Malaka tempat bertemunya kapal barat dan timur.', goods: 'Transit Rempah, Tekstil India, Sutra & Keramik', role: 'Kesultanan Malaka berkembang pada abad ke-15 dan ditaklukkan Portugis pada 1511. Pedagang dari berbagai bangsa tinggal dan bertransaksi di sini.', funFact: 'Menurut catatan Tomé Pires, di Malaka ada empat syahbandar yang masing-masing mengurusi pedagang dari wilayah tertentu!', naraNote: '“Malaka itu vibe-nya bandara internasional hub-nya Asia Tenggara—kapal dari India, Arab, Tiongkok, dan Nusantara kumpul di sini!”', links: 'Menghubungkan Barus, Banten, Gresik, Makassar, hingga India, Arab, dan Tiongkok.', video: { id: 'LXeIROOP32Q', tag: 'Bandar Malaka', title: 'Tomé Pires: Apoteker Pembongkar Rahasia Malaka 1512', channel: 'Penjelajah Sejarah', desc: 'Potret Kesultanan Malaka, 4 syahbandar, & perdagangan lintas bangsa dalam Suma Oriental.' } },
+        { id: 'banten', name: 'Bandar Banten', region: 'Pesisir Barat Jawa', lat: -6.0461, lng: 106.1539, icon: '🌶️', vibe: 'Kota lada yang naik daun', geo: 'Pesisir barat Jawa dekat Selat Sunda, jalur alternatif strategis ketika Malaka dikuasai Portugis.', goods: 'Lada, Beras, & Hasil Bumi Jawa Barat', role: 'Pusat perdagangan lada yang berkembang pesat bersama Kesultanan Banten sejak abad ke-16.', funFact: 'Setelah Malaka jatuh ke Portugis pada 1511, Selat Sunda dan Bandar Banten langsung jadi jalur alternatif favorit pedagang!', naraNote: '“Vibe Banten: kota lada yang naik daun—posisi dekat Selat Sunda bikin bandar ini melejit di abad ke-16!”', links: 'Terhubung dengan Sumatra, Gresik, dan jalur Samudra Hindia lewat Selat Sunda.', video: { id: 'qo20VYfdLfM', tag: 'Jalur Lada', title: 'Jejak Jalur Rempah: Komoditas Penghubung Nusantara & Dunia', channel: 'Jejak Nusantara', desc: 'Peran lada, Selat Sunda, dan bandar alternatif dalam jaringan niaga global.' } },
+        { id: 'gresik', name: 'Bandar Gresik', region: 'Pesisir Utara Jawa Timur', lat: -7.1566, lng: 112.6555, icon: '🌾', vibe: 'Pelabuhan logistik dan penghubung barat-timur', geo: 'Pesisir utara Jawa Timur di tepian Laut Jawa dengan akses kuat ke lumbung padi Jawa.', goods: 'Beras Jawa, Hasil Bumi, & Kain', role: 'Bandar penting di Laut Jawa yang menghubungkan beras dan hasil bumi Jawa dengan pedagang rempah dari timur. Gresik juga terkait dengan perkembangan Islam di Jawa.', funFact: 'Beras Jawa dari Gresik menopang bandar-bandar lain yang kurang lahan pertanian, termasuk Kepulauan Maluku!', naraNote: '“Vibe Gresik: pelabuhan logistik dan penghubung barat-timur—titik start ekspedisi kapal jong kita ke Banda!”', links: 'Menghubungkan lumbung beras Jawa dengan Makassar, Malaka, dan Kepulauan Maluku.', video: { id: 'DrODG22uEs0', tag: 'Bandar Jawa', title: 'Jong Jawa: Kapal Niaga Raksasa Pengangkut Logistik Nusantara', channel: 'Aksara Silam Nusantara', desc: 'Bagaimana kapal jong dari pesisir Jawa mengangkut beras & barang dagangan ke timur.' } },
+        { id: 'makassar', name: 'Makassar / Somba Opu', region: 'Sulawesi Selatan', lat: -5.1882, lng: 119.4063, icon: '🧭', vibe: 'Kota niaga terbuka dengan pelaut tangguh', geo: 'Berada di jalur tengah Sulawesi Selatan yang strategis sebagai bandar singgah menuju Maluku.', goods: 'Transit Beras, Kain, & Rempah Timur', role: 'Pusat niaga Kerajaan Gowa-Tallo pada abad ke-16 sampai ke-17 yang terkenal terbuka bagi pedagang berbagai bangsa. Kekuatan ini melemah setelah Perjanjian Bongaya (1667) dan jatuhnya Somba Opu (1669).', funFact: 'Tradisi maritim Bugis-Wajo di Sulawesi Selatan juga melahirkan Hukum Laut Amanna Gappa sekitar abad ke-17!', naraNote: '“Vibe Makassar / Somba Opu: kota niaga terbuka dengan pelaut tangguh—tempat ideal isi bekal & cek rute!”', links: 'Jembatan maritim utama antara Gresik/Banten di barat dan Ternate–Tidore–Banda di timur.', video: { id: 'rSYHFRYqZSc', tag: 'Somba Opu', title: 'Somba Opu: Kota Dagang Terbuka Makassar yang Diburu Eropa', channel: 'Jejak Sejarah Nusantara', desc: 'Kejayaan niaga bebas Gowa-Tallo sebelum Perjanjian Bongaya 1667.' } },
+        { id: 'maluku', name: 'Ternate, Tidore & Banda', region: 'Kepulauan Maluku', lat: -4.5250, lng: 129.8965, icon: '🌰', vibe: 'Ground zero emas hijau', geo: 'Gugusan pulau di Maluku dan Laut Banda yang menjadi habitat asli rempah paling dicari dunia.', goods: 'Cengkeh (Ternate, Tidore, Makian, Moti, Bacan) & Pala-Fuli (Banda)', role: 'Sumber cengkeh (Ternate, Tidore, dan pulau sekitarnya) serta pala dan fuli (Kepulauan Banda). Inilah "dapur" rempah dunia.', funFact: 'Di Kepulauan Banda, keputusan penting diambil oleh Dewan Orang Kaya (musyawarah tokoh setempat), bukan satu raja tunggal!', naraNote: '“Vibe Ternate, Tidore & Banda: ground zero emas hijau—inilah dapur rempah dunia yang jadi tujuan akhir kita!”', links: 'Pemasok utama cengkeh, pala, dan fuli ke Makassar, Gresik, Malaka, hingga pasar global.', video: { id: '85H_dKgY4EA', tag: 'Kepulauan Rempah', title: 'Kenapa Rempah Maluku Dulu Lebih Mahal dari Emas?', channel: 'Kilas Kala', desc: 'Menyelami cengkeh Ternate-Tidore & pala-fuli Kepulauan Banda sebagai dapur rempah dunia.' } }
       ],
 
+      glossaryItems: [
+        { term: 'Posisi Silang', cat: 'Geografi', def: 'Letak geografis Indonesia di antara dua benua (Asia & Australia) dan dua samudra (Hindia & Pasifik) yang menjadikannya persimpangan pelayaran global.', ex: 'Kapal dari India/Arab menuju Tiongkok dan sebaliknya melintasi Selat Malaka & Laut Jawa.' },
+        { term: 'Angin Muson', cat: 'Geografi', def: 'Angin musiman yang berganti arah kira-kira setiap enam bulan akibat perbedaan tekanan udara antara Benua Asia dan Benua Australia.', ex: 'Menjadi penggerak utama kapal layar Nusantara sebelum era mesin.' },
+        { term: 'Muson Barat', cat: 'Geografi', def: 'Angin muson yang bertiup sekitar Oktober–April dari Asia (barat laut) menuju Australia; sifatnya lembap/banyak hujan dan mendorong kapal ke timur.', ex: 'Pelaut dari Gresik & Malaka berangkat menuju Maluku saat Muson Barat.' },
+        { term: 'Muson Timur', cat: 'Geografi', def: 'Angin muson yang bertiup sekitar April–Oktober dari Australia (tenggara) menuju Asia; sifatnya lebih kering dan mendorong kapal pulang ke barat.', ex: 'Kapal bermuatan cengkeh & pala dari Banda berlayar pulang ke Jawa dan Malaka.' },
+        { term: 'Bandar', cat: 'Geografi', def: 'Kota pelabuhan tempat berlangsungnya aktivitas perdagangan, bongkar muat, pengisian bekal, perbaikan kapal, dan pertemuan pedagang lintas bangsa.', ex: 'Barus, Malaka, Banten, Gresik, Makassar (Somba Opu), dan Banda.' },
+        { term: 'Bandar Transit', cat: 'Geografi', def: 'Pelabuhan persinggahan strategis tempat pelaut menunggu arah angin muson berbalik sambil berdagang dan bertukar informasi rute.', ex: 'Bandar Malaka menjadi hub transit internasional Asia Tenggara pada abad ke-15.' },
+        { term: 'Jalur Rempah', cat: 'Geografi', def: 'Jaringan niaga dan pertukaran budaya maritim kuno yang menghubungkan kepulauan penghasil rempah Nusantara dengan Asia Selatan, Timur Tengah, Tiongkok, hingga Eropa.', ex: 'Menghubungkan Maluku, Sulawesi, Jawa, Sumatra, hingga Samudra Hindia.' },
+        { term: 'Emas Hijau', cat: 'Niaga', def: 'Sebutan kiasan untuk komoditas rempah-rempah Nusantara karena nilainya dulu setara emas akibat langka, multifungsi, dan rantai distribusinya panjang.', ex: 'Cengkeh dari Ternate-Tidore dan pala-fuli dari Kepulauan Banda.' },
+        { term: 'Pala & Fuli', cat: 'Niaga', def: 'Dua rempah bernilai sangat tinggi asal Kepulauan Banda. Pala adalah bagian bijinya, sedangkan fuli (bunga pala) adalah selaput merah beraroma kuat di sekeliling biji.', ex: 'Dipakai untuk bumbu mewah, obat-obatan, dan pengawet makanan.' },
+        { term: 'Kapur Barus & Kemenyan', cat: 'Niaga', def: 'Komoditas getah wangi bernilai tinggi dari pesisir barat Sumatra Utara (Barus) dan pedalaman Sumatra yang dicari sejak zaman kuno.', ex: 'Digunakan untuk parfum, obat, ritual keagamaan, dan pengawet.' },
+        { term: 'Barter', cat: 'Niaga', def: 'Sistem pertukaran barang dengan barang secara langsung tanpa uang sebagai perantara utama, sering dikombinasikan dengan alat tukar lokal.', ex: 'Beras Jawa dan kain ditukar langsung dengan cengkeh serta pala di Maluku.' },
+        { term: 'Interdependensi', cat: 'Niaga', def: 'Saling ketergantungan ekonomi antarwilayah karena tiap pulau memiliki keunggulan komoditas berbeda dan tidak bisa memenuhi semua kebutuhan sendirian.', ex: 'Maluku butuh pasokan beras & kain dari Jawa, sementara Jawa butuh rempah Maluku.' },
+        { term: 'Niaga Terbuka', cat: 'Niaga', def: 'Sistem perdagangan bebas di bandar Nusantara tempat pedagang dari berbagai bangsa boleh bertransaksi mengikuti aturan lokal dengan harga berbasis tawar-menawar.', ex: 'Diterapkan luas di Bandar Makassar (Gowa-Tallo) sebelum Perjanjian Bongaya 1667.' },
+        { term: 'Monopoli', cat: 'Niaga', def: 'Penguasaan penuh atas produksi, pembelian, atau penjualan suatu komoditas oleh satu pihak tunggal sehingga menyingkirkan pesaing lain.', ex: 'VOC berdiri 1602 dan memaksakan monopoli pala di Kepulauan Banda dengan kekerasan.' },
+        { term: 'VOC', cat: 'Niaga', def: 'Vereenigde Oostindische Compagnie—kongsi dagang Belanda (berdiri 1602) yang diberi hak istimewa (oktroi) hingga membangun monopoli bersenjata di Nusantara.', ex: 'Menguasai perdagangan rempah Maluku & menundukkan Makassar lewat Perjanjian Bongaya.' },
+        { term: 'Kapal Bercadik', cat: 'Maritim & Budaya', def: 'Perahu/kapal tradisional dengan penyeimbang (outrigger) dari bambu atau kayu di sisi lambung agar stabil menghadapi ombak laut lepas.', ex: 'Dipahat pada relief Candi Borobudur abad ke-8–9 M dan direplika menjadi Kapal Samudraraksa.' },
+        { term: 'Kapal Jong', cat: 'Maritim & Budaya', def: 'Kapal dagang berukuran besar buatan Nusantara (dikenal dari Jawa) dengan papan berlapis yang disambung pasak kayu dan tali serat, berdaya angkut besar.', ex: 'Dicatat dalam Suma Oriental karya Tomé Pires sebagai kapal niaga raksasa.' },
+        { term: 'Syahbandar', cat: 'Maritim & Budaya', def: 'Pejabat tinggi pelabuhan yang mengurus izin berlabuh, pajak/bea, menengahi sengketa dagang, dan menjadi penghubung pedagang asing dengan penguasa.', ex: 'Di Malaka abad ke-16 terdapat empat syahbandar untuk wilayah pedagang berbeda.' },
+        { term: 'Dewan Orang Kaya', cat: 'Maritim & Budaya', def: 'Bentuk pemerintahan musyawarah lokal di Kepulauan Banda yang dijalankan oleh para tokoh masyarakat terpandang, bukan oleh satu raja tunggal.', ex: 'Mengatur adat niaga dan perjanjian perdagangan pala di Kepulauan Banda.' },
+        { term: 'Hukum Laut Amanna Gappa', cat: 'Maritim & Budaya', def: 'Kodifikasi aturan pelayaran dan perdagangan maritim dari tradisi Bugis-Wajo (Sulawesi Selatan) sekitar abad ke-17.', ex: 'Mengatur tanggung jawab nakhoda, kerja sama pelaut, pembagian hasil, dan sengketa laut.' },
+        { term: 'Konvoi', cat: 'Maritim & Budaya', def: 'Sistem berlayar secara berkelompok oleh beberapa kapal dagang sekaligus demi keamanan bersama dari ancaman perompak dan badai.', ex: 'Diterapkan di perairan sempit rawan bajak laut menuju Maluku.' },
+        { term: 'Lingua Franca', cat: 'Maritim & Budaya', def: 'Bahasa penghubung yang dipakai bersama oleh berbagai bangsa yang berbeda bahasa ibu untuk memudahkan perdagangan dan diplomasi.', ex: 'Bahasa Melayu di bandar Nusantara yang menjadi akar Bahasa Indonesia modern.' },
+        { term: 'Akulturasi', cat: 'Maritim & Budaya', def: 'Percampuran dua budaya atau lebih akibat interaksi lintas bangsa tanpa menghilangkan ciri dan identitas budaya aslinya.', ex: 'Terlihat pada kosakata serapan, kuliner rempah, busana, arsitektur, dan seni Nusantara.' },
+        { term: 'Diakronis', cat: 'Ilmu Sejarah', def: 'Cara berpikir sejarah yang melihat peristiwa memanjang dalam dimensi waktu untuk menelusuri perkembangan dari masa ke masa.', ex: 'Menelusuri perubahan perdagangan rempah dari abad ke-7 hingga monopoli abad ke-17.' },
+        { term: 'Sinkronis', cat: 'Ilmu Sejarah', def: 'Cara berpikir sejarah yang melihat peristiwa meluas dalam dimensi ruang pada satu kurun waktu yang sama secara mendalam.', ex: 'Menganalisis tata kelola, etnis pedagang, dan syahbandar Malaka pada tahun 1512.' },
+        { term: 'Kronologi & Kausalitas', cat: 'Ilmu Sejarah', def: 'Kronologi adalah urutan waktu terjadinya peristiwa secara runtut, sedangkan kausalitas adalah hubungan sebab-akibat antarperistiwa sejarah.', ex: 'Jatuhnya Malaka (1511) menjadi sebab melejitnya jalur Selat Sunda & Bandar Banten.' },
+        { term: 'Kesinambungan & Perubahan', cat: 'Ilmu Sejarah', def: 'Konsep ilmu sejarah untuk membedakan unsur yang tetap bertahan (kesinambungan) dan unsur yang bergeser (perubahan) dari waktu ke waktu.', ex: 'Rempah tetap dicari (kesinambungan), namun sistemnya berubah dari terbuka ke monopoli.' },
+        { term: 'Sumber Primer & Sekunder', cat: 'Ilmu Sejarah', def: 'Sumber primer dibuat pada masa kejadian/saksi langsung (prasasti, kapal karam, Suma Oriental); sumber sekunder ditulis setelahnya berdasarkan sumber lain (buku sejarah).', ex: 'Prasasti Kedukan Bukit (682 M) adalah primer; buku paket Sejarah Kelas X adalah sekunder.' },
+        { term: 'Kritik Sumber', cat: 'Ilmu Sejarah', def: 'Tahap kedua penelitian sejarah untuk menguji keaslian fisik (otentisitas/kritik ekstern) dan kejujuran/bias isi (kredibilitas/kritik intern) suatu sumber.', ex: 'Memeriksa bias kepentingan Portugis dalam catatan Suma Oriental Tomé Pires.' },
+        { term: '4 Tahap & Triangulasi', cat: 'Ilmu Sejarah', def: 'Empat tahap penelitian sejarah: Heuristik (kumpul sumber), Kritik Sumber, Interpretasi (tafsir), dan Historiografi (penulisan). Triangulasi adalah mencocokkan banyak sumber.', ex: 'Memadukan prasasti Sriwijaya, catatan I-Tsing, dan temuan kapal karam Belitung.' }
+      ],
       glossary: {
         'Akulturasi': 'Percampuran dua budaya atau lebih tanpa menghilangkan ciri asli masing-masing.',
         'Angin Muson': 'Angin yang berganti arah secara musiman, kira-kira setiap enam bulan.',
@@ -946,7 +999,8 @@
             'Relief Borobudur mencatat ukuran pasti kapal jong dalam satuan meter modern.'
           ],
           correct: 1,
-          explain: '“Tepat! Relief abad ke-8–9 M ini petunjuk visual kuat tradisi kapal bercadik Nusantara, sekaligus melatih kita menyadari batas karya seni sebagai sumber!”'
+          explain: '“Tepat! Relief abad ke-8–9 M ini petunjuk visual kuat tradisi kapal bercadik Nusantara, sekaligus melatih kita menyadari batas karya seni sebagai sumber!”',
+          video: { id: '4FDd4nOHK7k', tag: 'Video Kasus', title: 'Kapal Samudraraksa: Pembuktian Relief Borobudur', channel: 'IndonesiaKaya', desc: 'Lihat bagaimana replika kapal relief Borobudur berlayar melintasi Samudra Hindia.' }
         },
         {
           id: 'c2', title: 'Kasus 2: Kapal Karam Belitung (Tang Shipwreck)', period: 'Abad ke-9 M', sourceType: 'Sumber Primer Arkeologis', origin: 'Perairan Belitung (ditemukan akhir 1990-an)',
@@ -959,7 +1013,8 @@
             'Kapal kuno di Belitung hanya digunakan untuk menangkap ikan di sekitar pulau.'
           ],
           correct: 0,
-          explain: '“Spot on! Puluhan ribu keramik Tiongkok di perairan Belitung adalah bukti primer arkeologis jaringan niaga maritim global!”'
+          explain: '“Spot on! Puluhan ribu keramik Tiongkok di perairan Belitung adalah bukti primer arkeologis jaringan niaga maritim global!”',
+          video: { id: '9NLADGpB2g0', tag: 'Video Kasus', title: 'Kapal Karam 1.200 Tahun di Belitung & 60.000 Artefak', channel: 'Cerita Sebelah', desc: 'Cuplikan ringkas temuan arkeologis kapal karam Belitung abad ke-9 M.' }
         },
         {
           id: 'c3', title: 'Kasus 3: Kapal Karam Cirebon di Laut Jawa', period: 'Abad ke-10 M', sourceType: 'Sumber Primer Arkeologis', origin: 'Laut Jawa dekat Cirebon (ditemukan awal 2000-an)',
@@ -972,7 +1027,8 @@
             'Membuktikan tidak ada pelayaran sebelum kedatangan Portugis tahun 1511.'
           ],
           correct: 0,
-          explain: '“Benar! Campuran muatan lintas kawasan di Laut Jawa menunjukkan pelayaran regional dan global saling terhubung!”'
+          explain: '“Benar! Campuran muatan lintas kawasan di Laut Jawa menunjukkan pelayaran regional dan global saling terhubung!”',
+          video: { id: 'WEG2DrzhcwQ', tag: 'Video Kasus', title: 'Kapal Cirebon: Jejak Kejayaan Maritim Nusantara', channel: 'Majalah Sejarah Indonesia', desc: 'Penjelasan artefak lintas kawasan yang ditemukan di bangkai kapal Cirebon.' }
         },
         {
           id: 'c4', title: 'Kasus 4: Catatan Suma Oriental karya Tomé Pires', period: '1512 – 1515 M', sourceType: 'Sumber Primer Tertulis Asing', origin: 'Laporan Apoteker Portugis tentang Asia, Malaka & Nusantara',
@@ -985,7 +1041,8 @@
             'Memanfaatkan datanya yang kaya soal bandar dan perdagangan, sambil mengecek bias kepentingannya dan mencocokkannya dengan sumber lain.'
           ],
           correct: 2,
-          explain: '“Mantap! Itulah kerja kritik sumber dan triangulasi—memakai kekayaan data primer sambil tetap kritis terhadap sudut pandang penulisnya!”'
+          explain: '“Mantap! Itulah kerja kritik sumber dan triangulasi—memakai kekayaan data primer sambil tetap kritis terhadap sudut pandang penulisnya!”',
+          video: { id: 'LXeIROOP32Q', tag: 'Video Kasus', title: 'Sosok Tomé Pires & Catatan Suma Oriental 1512', channel: 'Penjelajah Sejarah', desc: 'Mengenal latar belakang apoteker Portugis penulis catatan berharga soal Malaka.' }
         },
         {
           id: 'c5', title: 'Kasus 5: Prasasti Kedukan Bukit (682 M)', period: '682 M (Abad ke-7)', sourceType: 'Sumber Primer Epigrafi', origin: 'Palembang, Sumatra Selatan',
@@ -998,7 +1055,8 @@
             'Perjalanan Dapunta Hyang hanya dilakukan melalui jalur pegunungan tanpa perahu.'
           ],
           correct: 1,
-          explain: '“Tepat! Prasasti Kedukan Bukit (682 M) menjadi salah satu bukti primer tertulis tertua tentang awal Sriwijaya dan tradisi bahari!”'
+          explain: '“Tepat! Prasasti Kedukan Bukit (682 M) menjadi salah satu bukti primer tertulis tertua tentang awal Sriwijaya dan tradisi bahari!”',
+          video: { id: 'GDK_yfWxsHQ', tag: 'Video Kasus', title: 'Prasasti Kedukan Bukit: Awal Berdirinya Sriwijaya', channel: 'Legenda Kerajaan Nusantara', desc: 'Penjelasan isi prasasti 682 M tentang perjalanan suci Dapunta Hyang.' }
         },
         {
           id: 'c6', title: 'Kasus 6: Prasasti Talang Tuwo (684 M)', period: '684 M (Abad ke-7)', sourceType: 'Sumber Primer Epigrafi', origin: 'Palembang, Sumatra Selatan',
@@ -1159,9 +1217,9 @@
         player: { studentId: generateStudentId(), name: 'Penjelajah', kelas: 'X-1', origin: 'Gresik', xp: 0 },
         studio: { pose: 'welcome', selectedConceptId: 'muson' },
         progress: {
-          materialsRead: ['m1'],
+          materialsRead: [],
           materialChallenges: {},
-          visitedLocations: ['gresik'],
+          visitedLocations: [],
           completedLocations: [],
           completedEvents: [],
           completedCases: {}
@@ -1214,6 +1272,19 @@
           if (this.data.simulation.eventIdx > 0 || this.data.simulation.completed) this.data.simulation.started = true;
           this.data.progress.completedEvents = (this.data.progress.completedEvents || []).filter(c => validCodes.includes(c));
           if (this.data.simulation.completed) this.data.progress.completedEvents = [...validCodes];
+          // Bersihkan otomatis progres bawaan versi lama (m1 & gresik) jika pemain belum benar-benar beraktivitas
+          const pr = this.data.progress;
+          const noActivity = (Number(this.data.player.xp) || 0) === 0
+            && pr.completedEvents.length === 0
+            && Object.keys(pr.completedCases || {}).length === 0
+            && Object.keys(this.data.evaluasi.quizAnswers || {}).length === 0
+            && Object.keys(pr.materialChallenges || {}).length === 0;
+          if (noActivity
+            && pr.materialsRead.length === 1 && pr.materialsRead[0] === 'm1'
+            && pr.visitedLocations.length === 1 && pr.visitedLocations[0] === 'gresik') {
+            pr.materialsRead = [];
+            pr.visitedLocations = [];
+          }
         } catch (e) {
           this.data = createDefaultState();
         }
@@ -1899,6 +1970,140 @@
           ? 'w-7 h-7 scale-110 opacity-100 drop-shadow-[0_4px_9px_rgba(38,89,214,0.42)]'
           : 'w-6 h-6 opacity-75 hover:opacity-100 drop-shadow-[0_2px_4px_rgba(14,37,77,0.18)]';
         return `<img src="${src}" data-file="${src}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='icons/'+this.dataset.file;}" alt="${id}" draggable="false" class="${cls} object-contain select-none pointer-events-none transition-all duration-200" />`;
+      }
+    };
+
+    /* ============================================================================
+       5B-2. YOUTUBE INLINE VIDEO MANAGER (Playback Minimalis + Auto-Stop Otomatis)
+       ============================================================================ */
+    const VideoMgr = {
+      activeKey: null,
+      registry: {},
+
+      thumbHtml(v, key) {
+        return `
+          <button onclick="VideoMgr.play('${key}')" aria-label="Putar video ${v.title.replace(/"/g, '&quot;')}"
+            class="relative w-full aspect-video bg-royal-900 overflow-hidden block group focus:outline-none">
+            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title.replace(/"/g, '&quot;')}" loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-ink-900/15 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-12 h-12 rounded-full bg-white/90 group-hover:bg-white group-hover:scale-110 transition-all duration-200 shadow-lg flex items-center justify-center text-rose-600 pl-0.5">
+                <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ink-900/70 backdrop-blur-sm text-white text-[10px] font-extrabold border border-white/15">
+              ▶ ${v.tag || 'Video'}
+            </span>
+            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-white/90 text-ink-900 text-[9.5px] font-black shadow-sm">
+              YouTube
+            </span>
+          </button>
+        `;
+      },
+
+      renderCard(v, key) {
+        if (!v || !v.id) return '';
+        this.registry[key] = v;
+        return `
+          <article class="rounded-[20px] bg-white border border-[#E6EEF9] overflow-hidden shadow-sm hover:border-cobalt-400/60 transition">
+            <div id="ytBox_${key}">
+              ${this.thumbHtml(v, key)}
+            </div>
+            <div class="p-3 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-xs font-extrabold text-ink-900 leading-snug line-clamp-2">${v.title}</h4>
+              </div>
+              <p class="text-[10.5px] font-semibold text-ink-600 leading-snug">${v.desc}</p>
+              <div id="ytCtrl_${key}" class="flex items-center justify-between pt-1 text-[10px] font-bold text-ink-400">
+                <span class="truncate">📺 ${v.channel}</span>
+                <button onclick="VideoMgr.play('${key}')" class="text-cobalt-600 font-extrabold hover:underline shrink-0 ml-2">Putar di sini →</button>
+              </div>
+            </div>
+          </article>
+        `;
+      },
+
+      renderSection(videos, prefix, heading = 'Video Penjelasan Materi') {
+        if (!videos || !videos.length) return '';
+        return `
+          <section class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between px-0.5">
+              <div>
+                <h4 class="font-display text-sm font-bold text-ink-900">🎬 ${heading} (${videos.length})</h4>
+                <p class="text-[10.5px] font-semibold text-ink-400">Putar langsung di kartu • otomatis berhenti saat pindah</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${videos.map((v, i) => this.renderCard(v, `${prefix}_${i}`)).join('')}
+            </div>
+          </section>
+        `;
+      },
+
+      play(key) {
+        const v = this.registry[key];
+        if (!v) return;
+        this.stopAll();
+        if (typeof App !== 'undefined' && App.stopSpeech) App.stopSpeech();
+        AudioMgr.play('click');
+        this.activeKey = key;
+
+        const box = document.getElementById(`ytBox_${key}`);
+        if (box) {
+          box.innerHTML = `
+            <div class="relative w-full aspect-video bg-black">
+              <iframe data-yt-player="1" class="w-full h-full"
+                src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1"
+                title="${v.title.replace(/"/g, '&quot;')}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            </div>
+          `;
+        }
+        const ctrl = document.getElementById(`ytCtrl_${key}`);
+        if (ctrl) {
+          ctrl.innerHTML = `
+            <span class="text-emerald-600 font-extrabold flex items-center gap-1">● Sedang diputar</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer"
+                class="text-ink-400 hover:text-cobalt-600 font-extrabold">YouTube ↗</a>
+              <button onclick="VideoMgr.stopAll()" class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 font-extrabold">⏹ Stop</button>
+            </div>
+          `;
+        }
+      },
+
+      stopAll() {
+        const iframes = document.querySelectorAll('iframe[data-yt-player]');
+        if (iframes && iframes.length) {
+          iframes.forEach(fr => {
+            try {
+              if (fr.contentWindow) {
+                fr.contentWindow.postMessage('{"event":"command","func":"stopVideo","args":""}', '*');
+              }
+            } catch (e) {}
+            try { fr.src = 'about:blank'; } catch (e) {}
+          });
+        }
+        if (this.activeKey) {
+          const prevKey = this.activeKey;
+          const v = this.registry[prevKey];
+          this.activeKey = null;
+          if (v) {
+            const box = document.getElementById(`ytBox_${prevKey}`);
+            if (box) box.innerHTML = this.thumbHtml(v, prevKey);
+            const ctrl = document.getElementById(`ytCtrl_${prevKey}`);
+            if (ctrl) {
+              ctrl.innerHTML = `
+                <span class="truncate">📺 ${v.channel}</span>
+                <button onclick="VideoMgr.play('${prevKey}')" class="text-cobalt-600 font-extrabold hover:underline shrink-0 ml-2">Putar di sini →</button>
+              `;
+            }
+          }
+        }
       }
     };
 
@@ -3055,48 +3260,115 @@
         this.expandedSidePortId = this.expandedSidePortId === pid ? '' : pid;
         this.openPortSideMenu(this.expandedSidePortId);
       },
+      glossaryQuery: '',
+      glossaryCat: 'Semua',
+      filterGlossaryItems(q = '', cat = 'Semua') {
+        const kw = String(q || '').trim().toLowerCase();
+        return (CONTENT.glossaryItems || []).filter(it => {
+          const catOk = !cat || cat === 'Semua' || it.cat === cat;
+          const kwOk = !kw || it.term.toLowerCase().includes(kw) || it.def.toLowerCase().includes(kw) || (it.ex || '').toLowerCase().includes(kw);
+          return catOk && kwOk;
+        });
+      },
+      renderGlossaryCardsHtml(items) {
+        if (!items.length) {
+          return `<div class="bg-surface rounded-2xl p-5 text-center text-xs font-bold text-ink-400">Istilah tidak ditemukan. Coba kata kunci lain ya!</div>`;
+        }
+        const catTone = {
+          'Geografi': 'bg-sky-50 text-sky-700',
+          'Niaga': 'bg-emerald-50 text-emerald-700',
+          'Maritim & Budaya': 'bg-amber-50 text-amber-800',
+          'Ilmu Sejarah': 'bg-indigo-50 text-indigo-700'
+        };
+        return items.map(it => `
+          <div class="bg-surface border border-[#E7EEF9] p-3.5 rounded-2xl space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-extrabold text-xs sm:text-[13px] text-ink-900">${it.term}</p>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${catTone[it.cat] || 'bg-cobalt-50 text-cobalt-600'}">${it.cat}</span>
+            </div>
+            <p class="text-[11.5px] font-semibold text-ink-600 leading-relaxed">${it.def}</p>
+            ${it.ex ? `<p class="text-[10.5px] font-bold text-cobalt-600 leading-snug">💡 Contoh: ${it.ex}</p>` : ''}
+          </div>
+        `).join('');
+      },
+      updateGlossaryModal(q = null, cat = null) {
+        if (q !== null) this.glossaryQuery = q;
+        if (cat !== null) this.glossaryCat = cat;
+        const listEl = document.getElementById('glossaryModalList');
+        const cntEl = document.getElementById('glossaryModalCount');
+        const items = this.filterGlossaryItems(this.glossaryQuery, this.glossaryCat);
+        if (listEl) listEl.innerHTML = this.renderGlossaryCardsHtml(items);
+        if (cntEl) cntEl.textContent = `${items.length} dari ${CONTENT.glossaryItems.length} istilah`;
+        document.querySelectorAll('[data-gcat-modal]').forEach(btn => {
+          const isAct = btn.getAttribute('data-gcat-modal') === this.glossaryCat;
+          btn.className = `px-2.5 py-1 rounded-full text-[10.5px] font-extrabold transition shrink-0 ${isAct ? 'bg-cobalt-500 text-white shadow-sm' : 'bg-surface text-ink-600 hover:bg-cobalt-50'}`;
+        });
+      },
       openGlossary(term = null) {
         AudioMgr.play('card');
-        if (term && CONTENT.glossary[term]) {
-          this.openModal(`
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  ${CharacterMgr.render('explain', 'w-14 h-16', false)}
-                  <div>
-                    <span class="text-[10px] font-extrabold uppercase text-cobalt-500">Kamus Sejarah</span>
-                    <h3 class="font-display text-xl text-ink-900">${term}</h3>
+        const total = CONTENT.glossaryItems.length;
+        if (term) {
+          const found = CONTENT.glossaryItems.find(x => x.term.toLowerCase() === String(term).toLowerCase() || x.term.toLowerCase().includes(String(term).toLowerCase()));
+          const defText = found ? found.def : CONTENT.glossary[term];
+          if (defText) {
+            this.openModal(`
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    ${CharacterMgr.render('explain', 'w-14 h-16', false)}
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase text-cobalt-500">Kamus Sejarah${found ? ' • ' + found.cat : ''}</span>
+                      <h3 class="font-display text-xl text-ink-900 leading-tight">${found ? found.term : term}</h3>
+                    </div>
                   </div>
+                  <button onclick="UI.closeModal()" class="w-8 h-8 rounded-full btn-soft text-xs shrink-0">✕</button>
                 </div>
-                <button onclick="UI.closeModal()" class="w-8 h-8 rounded-full btn-soft text-xs">✕</button>
+                <div class="bg-surface p-4 rounded-2xl space-y-2 text-xs sm:text-sm font-semibold text-ink-900 leading-relaxed">
+                  <p>${defText}</p>
+                  ${found && found.ex ? `<p class="text-xs font-bold text-cobalt-600 pt-1 border-t border-[#E2EAF7]">💡 Contoh: ${found.ex}</p>` : ''}
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button onclick="UI.openGlossary()" class="btn-soft px-4 py-2 rounded-full text-xs">Semua Istilah (${total})</button>
+                  <button onclick="UI.closeModal()" class="btn-cobalt px-5 py-2 rounded-full text-xs">Paham!</button>
+                </div>
               </div>
-              <div class="bg-surface p-4 rounded-2xl text-xs sm:text-sm font-semibold text-ink-900 leading-relaxed">
-                ${CONTENT.glossary[term]}
-              </div>
-              <div class="flex justify-end gap-2">
-                <button onclick="UI.openGlossary()" class="btn-soft px-4 py-2 rounded-full text-xs">Semua Istilah (13)</button>
-                <button onclick="UI.closeModal()" class="btn-cobalt px-5 py-2 rounded-full text-xs">Paham!</button>
-              </div>
-            </div>
-          `);
-          return;
+            `);
+            return;
+          }
         }
+        this.glossaryQuery = '';
+        this.glossaryCat = 'Semua';
+        const cats = ['Semua', 'Geografi', 'Niaga', 'Maritim & Budaya', 'Ilmu Sejarah'];
+        const items = this.filterGlossaryItems('', 'Semua');
         this.openModal(`
-          <div class="space-y-3.5">
-            <div class="flex items-center justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
               <div>
-                <span class="text-[10px] font-extrabold uppercase text-cobalt-500">Kamus Sejarah Kelas X • 13 Istilah Kunci</span>
+                <span class="text-[10px] font-extrabold uppercase text-cobalt-500">Kamus Lengkap Bab 1 • ${total} Istilah</span>
                 <h3 class="font-display text-xl text-ink-900">📖 Glosarium Nusantara</h3>
               </div>
-              <button onclick="UI.closeModal()" class="w-8 h-8 rounded-full btn-soft text-xs">✕</button>
+              <button onclick="UI.closeModal()" class="w-8 h-8 rounded-full btn-soft text-xs shrink-0">✕</button>
             </div>
-            <div class="space-y-2 max-h-[55vh] overflow-y-auto no-scrollbar">
-              ${Object.entries(CONTENT.glossary).map(([k, v]) => `
-                <div class="bg-surface p-3 rounded-2xl">
-                  <p class="font-extrabold text-xs text-ink-900">${k}</p>
-                  <p class="text-[11px] font-semibold text-ink-600 mt-0.5 leading-relaxed">${v}</p>
-                </div>
+
+            <div class="relative">
+              <input type="text" placeholder="🔍 Cari istilah (misal: Muson, Syahbandar, VOC...)"
+                oninput="UI.updateGlossaryModal(this.value, null)"
+                class="w-full rounded-2xl border border-[#DCE5F5] bg-surface px-3.5 py-2.5 text-xs font-bold text-ink-900 focus:border-cobalt-500 focus:bg-white focus:outline-none" />
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              ${cats.map(c => `
+                <button data-gcat-modal="${c}" onclick="UI.updateGlossaryModal(null, '${c}')"
+                  class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold transition shrink-0 ${c === 'Semua' ? 'bg-cobalt-500 text-white shadow-sm' : 'bg-surface text-ink-600 hover:bg-cobalt-50'}">
+                  ${c}
+                </button>
               `).join('')}
+            </div>
+
+            <p id="glossaryModalCount" class="text-[10.5px] font-extrabold text-ink-400">${items.length} dari ${total} istilah</p>
+
+            <div id="glossaryModalList" class="space-y-2 max-h-[48vh] overflow-y-auto no-scrollbar pr-0.5">
+              ${this.renderGlossaryCardsHtml(items)}
             </div>
           </div>
         `);
@@ -3246,7 +3518,7 @@
               <button onclick="CloudSync.openClassRecapModal()" class="btn-cobalt py-2.5 rounded-full text-xs">📊 Rekap Kelas</button>
               <button onclick="CloudSync.openRestoreModal()" class="btn-soft py-2.5 rounded-full text-xs">🔄 Pulihkan Cloud</button>
               <button onclick="UI.openCutoutModal()" class="btn-soft py-2.5 rounded-full text-xs">✂️ CHARACTER.png</button>
-              <button onclick="UI.openGlossary()" class="btn-soft py-2.5 rounded-full text-xs">📖 Glosarium (13)</button>
+              <button onclick="UI.openGlossary()" class="btn-soft py-2.5 rounded-full text-xs">📖 Glosarium (${CONTENT.glossaryItems.length})</button>
               <button onclick="UI.openQuickSummaryModal()" class="btn-soft py-2.5 rounded-full text-xs">⚡ Rangkuman Kilat</button>
               <button onclick="UI.openBibliographyModal()" class="btn-soft py-2.5 rounded-full text-xs">📚 Daftar Pustaka</button>
             </div>
@@ -3494,6 +3766,299 @@
     };
 
     /* ============================================================================
+       7C. CHEEKY SIDEKICK AUDIO PLAYER (Web Speech API + Seekable Timer 0:00)
+       ============================================================================ */
+    const SpeechMgr = {
+      matId: null,
+      segments: [],
+      totalSec: 60,
+      currentSec: 0,
+      segIdx: 0,
+      playing: false,
+      scrubbing: false,
+      rate: 1.12,
+      pitch: 1.24,
+      runToken: 0,
+      tickTimer: null,
+      segStartedAt: 0,
+      segStartSec: 0,
+      voices: [],
+
+      initVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => {
+          try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+        };
+        load();
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = load;
+        }
+      },
+
+      pickCheekyVoice() {
+        if (!this.voices.length && 'speechSynthesis' in window) {
+          try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+        }
+        const idVoices = this.voices.filter(v => /id[-_]?ID|indones/i.test(v.lang || '') || /indones|gadis|damayanti/i.test(v.name || ''));
+        if (!idVoices.length) return null;
+        return idVoices.find(v => /gadis|google|damayanti|female/i.test(v.name || '')) || idVoices[0];
+      },
+
+      fmtTime(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${String(r).padStart(2, '0')}`;
+      },
+
+      prepare(mat) {
+        if (!mat) return;
+        if (this.matId === mat.id && this.segments.length) return;
+        this.stop(true);
+        this.matId = mat.id;
+
+        const clean = (s) => String(s || '').replace(/[“”"•*]/g, '').replace(/\s+/g, ' ').trim();
+        const rawSegs = [
+          {
+            label: `Intro ${mat.code}`,
+            text: `Yo! Balik lagi bareng Nara si sidekick sejarah paling seru! Siap bedah ${mat.code}, ${clean(mat.title)}? Gaspol, dengerin baik-baik ya!`
+          },
+          {
+            label: 'Gambaran Umum',
+            text: `${clean(mat.hook)} ${clean(mat.narrative)}`
+          }
+        ];
+
+        (mat.sections || []).forEach(sec => {
+          const pText = (sec.paragraphs || []).map(clean).join(' ');
+          const bText = (sec.bullets || []).slice(0, 4).map(clean).join('. ');
+          const tText = sec.takeaway ? ` Catat nih poin pentingnya: ${clean(sec.takeaway)}` : '';
+          rawSegs.push({
+            label: `${sec.code} ${sec.title}`,
+            text: `Oke, masuk bagian ${sec.code}, ${clean(sec.title)}! ${pText} ${bText}${tText}`
+          });
+        });
+
+        rawSegs.push({
+          label: 'Fakta Seru & Inti Sejarah',
+          text: `Psst, ada fakta seru nih! ${clean(mat.funFact)} Nah, intinya gini bestie: ${clean(mat.historyCore)} Keren banget kan? Yuk lanjut ke video atau mini challenge!`
+        });
+
+        let cursor = 0;
+        const wps = 2.65 * this.rate;
+        this.segments = rawSegs.map(seg => {
+          const words = Math.max(6, seg.text.split(/\s+/).length);
+          const dur = Math.max(3, Math.round((words / wps) * 10) / 10);
+          const item = { ...seg, start: cursor, end: cursor + dur, dur };
+          cursor += dur;
+          return item;
+        });
+        this.totalSec = Math.max(10, Math.round(cursor));
+        this.currentSec = 0;
+        this.segIdx = 0;
+      },
+
+      findSegBySec(sec) {
+        const s = Math.max(0, Math.min(this.totalSec, Number(sec) || 0));
+        for (let i = 0; i < this.segments.length; i++) {
+          if (s < this.segments[i].end || i === this.segments.length - 1) return i;
+        }
+        return 0;
+      },
+
+      syncDOM() {
+        const pct = this.totalSec > 0 ? Math.min(100, Math.max(0, (this.currentSec / this.totalSec) * 100)) : 0;
+        const slider = document.getElementById('naraAudioSlider');
+        if (slider && !this.scrubbing) slider.value = this.currentSec.toFixed(1);
+        const fill = document.getElementById('naraAudioFill');
+        if (fill) fill.style.width = `${pct}%`;
+        const thumb = document.getElementById('naraAudioThumb');
+        if (thumb) thumb.style.left = `${pct}%`;
+        const curEl = document.getElementById('naraTimeCur');
+        if (curEl) curEl.textContent = this.fmtTime(this.currentSec);
+        const totEl = document.getElementById('naraTimeTot');
+        if (totEl) totEl.textContent = this.fmtTime(this.totalSec);
+        const lbl = document.getElementById('naraSegLabel');
+        const seg = this.segments[this.segIdx];
+        if (lbl && seg) {
+          lbl.textContent = this.playing
+            ? `🎙️ ${seg.label}`
+            : (this.currentSec > 0.5 ? `⏸️ Dijeda di ${seg.label}` : `🎙️ Siap mulai dari 0:00 • ${seg.label}`);
+        }
+        const btn = document.getElementById('naraPlayBtn');
+        if (btn) {
+          btn.innerHTML = this.playing
+            ? `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
+            : `<svg viewBox="0 0 24 24" class="w-7 h-7 ml-1" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+        }
+      },
+
+      startTicker() {
+        if (this.tickTimer) clearInterval(this.tickTimer);
+        this.tickTimer = setInterval(() => {
+          if (!this.playing || this.scrubbing) return;
+          const seg = this.segments[this.segIdx];
+          if (!seg) return;
+          const elapsed = (Date.now() - this.segStartedAt) / 1000;
+          this.currentSec = Math.min(seg.end, this.segStartSec + elapsed);
+          this.syncDOM();
+        }, 200);
+      },
+
+      speakSegment(idx, customStartSec = null) {
+        if (!('speechSynthesis' in window)) {
+          UI.toast('Fitur narasi suara tidak tersedia di browser ini.', '🔊');
+          return;
+        }
+        if (idx >= this.segments.length) {
+          this.stop(true);
+          UI.toast('Yeay! Materi selesai dibacain Nara!', '🎙️');
+          return;
+        }
+        const seg = this.segments[idx];
+        const myToken = ++this.runToken;
+        this.segIdx = idx;
+        this.currentSec = customStartSec !== null ? customStartSec : seg.start;
+        this.segStartSec = this.currentSec;
+        this.segStartedAt = Date.now();
+        this.playing = true;
+        App.isSpeaking = true;
+
+        // Jika pengguna geser ke tengah segmen, potong teks sesuai proporsi posisinya
+        let spokenText = seg.text;
+        if (customStartSec !== null && customStartSec > seg.start + 0.6 && seg.dur > 0) {
+          const ratio = Math.min(0.85, (customStartSec - seg.start) / seg.dur);
+          const words = seg.text.split(/\s+/);
+          const startWord = Math.floor(words.length * ratio);
+          spokenText = words.slice(startWord).join(' ') || seg.text;
+        }
+
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(spokenText);
+          utter.lang = 'id-ID';
+          const v = this.pickCheekyVoice();
+          if (v) utter.voice = v;
+          utter.rate = this.rate;
+          utter.pitch = this.pitch;
+          utter.onend = () => {
+            if (myToken !== this.runToken || !this.playing) return;
+            this.speakSegment(idx + 1);
+          };
+          utter.onerror = () => {
+            if (myToken !== this.runToken) return;
+            this.playing = false;
+            App.isSpeaking = false;
+            if (this.tickTimer) { clearInterval(this.tickTimer); this.tickTimer = null; }
+            this.syncDOM();
+          };
+          window.speechSynthesis.speak(utter);
+          this.startTicker();
+          this.syncDOM();
+        } catch (e) {
+          this.stop(false);
+        }
+      },
+
+      toggle() {
+        const mat = CONTENT.materials[App.selectedMatIdx];
+        if (!mat) return;
+        if (!('speechSynthesis' in window)) {
+          AudioMgr.play('click');
+          UI.toast('Fitur narasi suara tidak tersedia di browser ini.', '🔊');
+          return;
+        }
+        this.prepare(mat);
+        if (this.playing) {
+          this.stop(false);
+          AudioMgr.play('click');
+          return;
+        }
+        VideoMgr.stopAll();
+        AudioMgr.play('click');
+        const startPos = this.currentSec >= this.totalSec - 1 ? 0 : this.currentSec;
+        const idx = this.findSegBySec(startPos);
+        if (startPos === 0) UI.toast('Nara Cheeky Sidekick mulai membacakan!', '🎙️');
+        this.speakSegment(idx, startPos);
+      },
+
+      onScrub(val) {
+        this.scrubbing = true;
+        this.currentSec = Math.max(0, Math.min(this.totalSec, Number(val) || 0));
+        this.segIdx = this.findSegBySec(this.currentSec);
+        this.syncDOM();
+      },
+
+      seekTo(val) {
+        this.scrubbing = false;
+        const target = Math.max(0, Math.min(this.totalSec, Number(val) || 0));
+        this.currentSec = target;
+        this.segIdx = this.findSegBySec(target);
+        if (this.playing) {
+          this.speakSegment(this.segIdx, target);
+        } else {
+          this.syncDOM();
+        }
+      },
+
+      skip(deltaSec) {
+        const mat = CONTENT.materials[App.selectedMatIdx];
+        if (mat) this.prepare(mat);
+        AudioMgr.play('click');
+        this.seekTo(this.currentSec + deltaSec);
+      },
+
+      restart() {
+        const mat = CONTENT.materials[App.selectedMatIdx];
+        if (mat) this.prepare(mat);
+        AudioMgr.play('click');
+        this.currentSec = 0;
+        this.segIdx = 0;
+        if (this.playing) {
+          VideoMgr.stopAll();
+          this.speakSegment(0, 0);
+        } else {
+          this.syncDOM();
+        }
+      },
+
+      cycleSpeed() {
+        AudioMgr.play('click');
+        const speeds = [0.95, 1.12, 1.3];
+        const next = speeds[(speeds.indexOf(this.rate) + 1) % speeds.length];
+        const ratio = this.totalSec > 0 ? (this.currentSec / this.totalSec) : 0;
+        const wasPlaying = this.playing;
+        this.rate = next;
+        this.matId = null; // rebuild durasi sesuai kecepatan baru
+        const mat = CONTENT.materials[App.selectedMatIdx];
+        if (mat) this.prepare(mat);
+        const newPos = ratio * this.totalSec;
+        this.currentSec = newPos;
+        this.segIdx = this.findSegBySec(newPos);
+        const spdBtn = document.getElementById('naraSpeedBtn');
+        if (spdBtn) spdBtn.textContent = `${this.rate.toFixed(2).replace(/\.00$/, '').replace(/0$/, '')}×`;
+        if (wasPlaying) this.speakSegment(this.segIdx, newPos);
+        else this.syncDOM();
+      },
+
+      stop(resetPos = false) {
+        this.runToken++;
+        this.playing = false;
+        App.isSpeaking = false;
+        if (this.tickTimer) { clearInterval(this.tickTimer); this.tickTimer = null; }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (resetPos) {
+          this.currentSec = 0;
+          this.segIdx = 0;
+        }
+        this.syncDOM();
+      }
+    };
+    SpeechMgr.initVoices();
+
+    /* ============================================================================
        8. MAIN APPLICATION CONTROLLER (Tema UI/UX Súper Lectura + Fitur PRD v4.0)
        ============================================================================ */
     const App = {
@@ -3506,40 +4071,11 @@
       matChalIdx: { m1: 0, m2: 0, m3: 0, m4: 0 },
 
       stopSpeech() {
-        if ('speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
-        this.isSpeaking = false;
+        SpeechMgr.stop(true);
       },
 
       toggleReadAloud() {
-        const mat = CONTENT.materials[this.selectedMatIdx];
-        if (!('speechSynthesis' in window)) {
-          AudioMgr.play('click');
-          UI.toast('Fitur narasi suara tidak tersedia di browser ini.', '🔊');
-          return;
-        }
-        if (this.isSpeaking) {
-          this.stopSpeech();
-          AudioMgr.play('click');
-          this.render();
-          return;
-        }
-        try {
-          window.speechSynthesis.cancel();
-          const text = `${mat.title}. ${mat.narrative} Inti berpikir sejarah: ${mat.historyCore}`;
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'id-ID';
-          utter.rate = 0.98;
-          utter.onend = () => { this.isSpeaking = false; this.render(); };
-          utter.onerror = () => { this.isSpeaking = false; this.render(); };
-          this.isSpeaking = true;
-          window.speechSynthesis.speak(utter);
-          UI.toast('Nara membacakan materi...', '🔊');
-          this.render();
-        } catch (e) {
-          this.isSpeaking = false;
-        }
+        SpeechMgr.toggle();
       },
 
       render() {
@@ -3549,6 +4085,7 @@
 
         MapMgr.destroy();
         MechSim.destroyCanvas();
+        VideoMgr.stopAll();
 
         if (d.screen === 'splash') {
           nav.classList.add('hidden');
@@ -3619,6 +4156,7 @@
 
       openModule(tabId, sub = null) {
         this.stopSpeech();
+        VideoMgr.stopAll();
         UI.closeSideMenu();
         this.matDropdownOpen = false;
         this.portDropdownOpen = false;
@@ -3833,7 +4371,7 @@
                   </h2>
                   <div class="pt-2 space-y-1.5 max-w-[175px]">
                     <div class="w-full h-2 rounded-full bg-white/25 overflow-hidden">
-                      <div class="h-full bg-white rounded-full transition-all duration-500" style="width:${Math.max(8, pct)}%"></div>
+                      <div class="h-full bg-white rounded-full transition-all duration-500" style="width:${pct}%"></div>
                     </div>
                     <p class="text-[11px] font-bold text-white/90">${pct}% selesai • Tahap ${Math.min(CONTENT.events.length, d.progress.completedEvents.length)}/${CONTENT.events.length}</p>
                   </div>
@@ -3926,30 +4464,88 @@
             <!-- Top Bar Pustaka (← | Judul | Tombol Side Menu Kanan) -->
             <div class="px-5 pt-4 pb-2 flex items-center justify-between gap-2">
               <button onclick="App.openModule('beranda')" class="w-9 h-9 rounded-full hover:bg-surface flex items-center justify-center text-ink-900 font-extrabold text-lg transition shrink-0">←</button>
-              <h2 class="font-display text-lg font-bold text-ink-900 truncate">${sub === 'materi' ? 'Pustaka Materi' : 'Peta 6 Bandar'}</h2>
-              <button onclick="${sub === 'materi' ? 'UI.openMaterialSideMenu()' : 'UI.openPortSideMenu()'}"
+              <h2 class="font-display text-lg font-bold text-ink-900 truncate">${sub === 'materi' ? 'Pustaka Materi' : (sub === 'peta' ? 'Peta 6 Bandar' : 'Glosarium Lengkap')}</h2>
+              <button onclick="${sub === 'peta' ? 'UI.openPortSideMenu()' : 'UI.openMaterialSideMenu()'}"
                 class="px-3 py-1.5 rounded-full bg-cobalt-50 hover:bg-cobalt-100 border border-cobalt-100 text-cobalt-600 text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 transition">
-                ${Icons.get('menu', 'w-4 h-4')}<span>${sub === 'materi' ? 'Materi' : 'Bandar'}</span>
+                ${Icons.get('menu', 'w-4 h-4')}<span>${sub === 'peta' ? 'Bandar' : 'Materi'}</span>
               </button>
             </div>
 
-            <!-- Mode Switcher Halus: Baca Materi vs Peta Interaktif -->
+            <!-- Mode Switcher Halus: Materi | Peta | Glosarium -->
             <div class="px-5 pb-3">
-              <div class="bg-surface p-1 rounded-2xl grid grid-cols-2 gap-1">
+              <div class="bg-surface p-1 rounded-2xl grid grid-cols-3 gap-1">
                 <button onclick="App.openModule('pustaka', 'materi')"
-                  class="py-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${sub === 'materi' ? 'bg-cobalt-500 text-white shadow-sm' : 'text-ink-600'}">
-                  ${Icons.get('book', 'w-4 h-4')}<span>Baca Materi (4)</span>
+                  class="py-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1 ${sub === 'materi' ? 'bg-cobalt-500 text-white shadow-sm' : 'text-ink-600'}">
+                  ${Icons.get('book', 'w-4 h-4')}<span>Materi (4)</span>
                 </button>
                 <button onclick="App.openModule('pustaka', 'peta')"
-                  class="py-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${sub === 'peta' ? 'bg-cobalt-500 text-white shadow-sm' : 'text-ink-600'}">
-                  ${Icons.get('map', 'w-4 h-4')}<span>Peta Bandar (6)</span>
+                  class="py-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1 ${sub === 'peta' ? 'bg-cobalt-500 text-white shadow-sm' : 'text-ink-600'}">
+                  ${Icons.get('map', 'w-4 h-4')}<span>Bandar (6)</span>
+                </button>
+                <button onclick="App.openModule('pustaka', 'glosarium')"
+                  class="py-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1 ${sub === 'glosarium' ? 'bg-cobalt-500 text-white shadow-sm' : 'text-ink-600'}">
+                  ${Icons.get('scroll', 'w-4 h-4')}<span>Glosarium</span>
                 </button>
               </div>
             </div>
 
-            ${sub === 'materi' ? this.renderReaderView() : this.renderPetaView()}
+            ${sub === 'materi' ? this.renderReaderView() : (sub === 'peta' ? this.renderPetaView() : this.renderGlosariumView())}
           </div>
         `;
+      },
+
+      renderGlosariumView() {
+        const cats = ['Semua', 'Geografi', 'Niaga', 'Maritim & Budaya', 'Ilmu Sejarah'];
+        const items = UI.filterGlossaryItems(this.glosQuery || '', this.glosCat || 'Semua');
+        return `
+          <div class="px-5 pb-6 space-y-3.5 animate-enter">
+            <div class="royal-banner rounded-[22px] p-4 text-white flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-star-400">Kamus Sejarah Kelas X</p>
+                <h3 class="font-display text-lg font-bold">Glosarium Jalur Rempah</h3>
+                <p class="text-[11px] font-semibold text-white/85">${CONTENT.glossaryItems.length} istilah lengkap + contoh nyata Nusantara.</p>
+              </div>
+              ${Icons.get('scroll', 'w-12 h-12')}
+            </div>
+
+            <input type="text" value="${(this.glosQuery || '').replace(/"/g, '&quot;')}"
+              placeholder="🔍 Cari istilah (Muson, Syahbandar, VOC, Triangulasi...)"
+              oninput="App.updateGlosariumPage(this.value, null)"
+              class="w-full rounded-2xl border border-[#DCE5F5] bg-surface px-4 py-2.5 text-xs font-bold text-ink-900 focus:border-cobalt-500 focus:bg-white focus:outline-none" />
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              ${cats.map(c => {
+                const isAct = (this.glosCat || 'Semua') === c;
+                return `
+                  <button data-gcat-page="${c}" onclick="App.updateGlosariumPage(null, '${c}')"
+                    class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition shrink-0 ${isAct ? 'bg-cobalt-500 text-white shadow-sm' : 'bg-surface text-ink-600 hover:bg-cobalt-50'}">
+                    ${c}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <p id="glosPageCount" class="text-[11px] font-extrabold text-ink-400">Menampilkan ${items.length} dari ${CONTENT.glossaryItems.length} istilah</p>
+
+            <div id="glosPageList" class="space-y-2.5">
+              ${UI.renderGlossaryCardsHtml(items)}
+            </div>
+          </div>
+        `;
+      },
+
+      updateGlosariumPage(q = null, cat = null) {
+        if (q !== null) this.glosQuery = q;
+        if (cat !== null) this.glosCat = cat;
+        const items = UI.filterGlossaryItems(this.glosQuery || '', this.glosCat || 'Semua');
+        const listEl = document.getElementById('glosPageList');
+        const cntEl = document.getElementById('glosPageCount');
+        if (listEl) listEl.innerHTML = UI.renderGlossaryCardsHtml(items);
+        if (cntEl) cntEl.textContent = `Menampilkan ${items.length} dari ${CONTENT.glossaryItems.length} istilah`;
+        document.querySelectorAll('[data-gcat-page]').forEach(btn => {
+          const isAct = btn.getAttribute('data-gcat-page') === (this.glosCat || 'Semua');
+          btn.className = `px-3 py-1.5 rounded-full text-[11px] font-extrabold transition shrink-0 ${isAct ? 'bg-cobalt-500 text-white shadow-sm' : 'bg-surface text-ink-600 hover:bg-cobalt-50'}`;
+        });
       },
 
       renderReaderView() {
@@ -3958,7 +4554,9 @@
           StateMgr.data.progress.materialsRead.push(mat.id);
           StateMgr.save();
         }
-        const readPct = Math.round(((this.selectedMatIdx + 1) / CONTENT.materials.length) * 100);
+        SpeechMgr.prepare(mat);
+        const audioPct = SpeechMgr.totalSec > 0 ? Math.min(100, Math.max(0, (SpeechMgr.currentSec / SpeechMgr.totalSec) * 100)) : 0;
+        const curSeg = SpeechMgr.segments[SpeechMgr.segIdx] || { label: mat.code };
         const chalList = mat.challenges || [];
         const cIdx = Math.min(this.matChalIdx[mat.id] || 0, Math.max(0, chalList.length - 1));
         const curChal = chalList[cIdx];
@@ -4037,42 +4635,82 @@
               </div>
             </div>
 
-            <!-- Progress Baca & Kontrol Audio/Navigasi -->
-            <div class="space-y-3 pt-1">
-              <div class="flex items-center justify-between text-xs font-extrabold text-ink-600">
-                <span>Progres membaca (${this.selectedMatIdx + 1}/${CONTENT.materials.length})</span>
-                <span class="text-cobalt-500">${readPct}%</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-surface overflow-hidden">
-                <div class="h-full bg-cobalt-500 rounded-full transition-all duration-300" style="width:${readPct}%"></div>
+            <!-- Pemutar Suara Interaktif Cheeky Sidekick Nara (Mulai 0:00 + Timer Bisa Digeser) -->
+            <div class="soft-card rounded-[22px] p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-600 text-[10px] font-black shrink-0">🎙️ Nara Cheeky Sidekick</span>
+                  <span class="text-[10px] font-bold text-ink-400 truncate">Materi ${this.selectedMatIdx + 1}/${CONTENT.materials.length}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="naraSpeedBtn" onclick="SpeechMgr.cycleSpeed()" title="Kecepatan Suara"
+                    class="px-2 py-0.5 rounded-full bg-surface hover:bg-cobalt-50 text-[10px] font-black text-ink-900 transition">
+                    ${SpeechMgr.rate.toFixed(2).replace(/\.00$/, '').replace(/0$/, '')}×
+                  </button>
+                  <button onclick="SpeechMgr.restart()" title="Mulai ulang dari 0:00"
+                    class="px-2 py-0.5 rounded-full bg-surface hover:bg-cobalt-50 text-[10px] font-extrabold text-cobalt-600 transition">
+                    ↺ 0:00
+                  </button>
+                </div>
               </div>
 
-              <div class="flex items-center justify-center gap-7 py-1">
+              <div class="space-y-1.5">
+                <p id="naraSegLabel" class="text-[11px] font-extrabold text-ink-900 truncate">
+                  ${SpeechMgr.playing ? `🎙️ ${curSeg.label}` : (SpeechMgr.currentSec > 0.5 ? `⏸️ Dijeda di ${curSeg.label}` : `🎙️ Siap mulai dari 0:00 • ${curSeg.label}`)}
+                </p>
+                <div class="relative flex items-center h-5">
+                  <div class="w-full h-2 rounded-full bg-surface overflow-hidden pointer-events-none">
+                    <div id="naraAudioFill" class="h-full bg-cobalt-500 rounded-full transition-all duration-150" style="width:${audioPct}%"></div>
+                  </div>
+                  <div id="naraAudioThumb" class="w-4 h-4 rounded-full bg-white border-2 border-cobalt-500 shadow pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-150" style="left:${audioPct}%"></div>
+                  <input id="naraAudioSlider" type="range" min="0" max="${SpeechMgr.totalSec}" step="0.5" value="${SpeechMgr.currentSec}"
+                    oninput="SpeechMgr.onScrub(this.value)" onchange="SpeechMgr.seekTo(this.value)"
+                    aria-label="Geser waktu narasi suara"
+                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                </div>
+                <div class="flex items-center justify-between text-[10.5px] font-black">
+                  <span id="naraTimeCur" class="text-cobalt-600">${SpeechMgr.fmtTime(SpeechMgr.currentSec)}</span>
+                  <span class="text-[9.5px] font-bold text-ink-400">Geser bar untuk pindah menit</span>
+                  <span id="naraTimeTot" class="text-ink-400">${SpeechMgr.fmtTime(SpeechMgr.totalSec)}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center gap-3.5 pt-0.5">
                 <button onclick="App.openMaterial(${Math.max(0, this.selectedMatIdx - 1)})" ${this.selectedMatIdx === 0 ? 'disabled' : ''}
-                  aria-label="Materi Sebelumnya"
-                  class="w-11 h-11 rounded-full hover:bg-surface disabled:opacity-35 flex items-center justify-center text-royal-800 transition">
-                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                  aria-label="Materi Sebelumnya" title="Materi Sebelumnya"
+                  class="w-9 h-9 rounded-full hover:bg-surface disabled:opacity-30 flex items-center justify-center text-royal-800 transition">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
                 </button>
 
-                <button onclick="App.toggleReadAloud()" aria-label="Bacakan Materi"
-                  class="w-16 h-16 rounded-full btn-cobalt flex items-center justify-center text-white">
-                  ${this.isSpeaking
+                <button onclick="SpeechMgr.skip(-10)" aria-label="Mundur 10 detik" title="Mundur 10 detik"
+                  class="px-2.5 h-9 rounded-full bg-surface hover:bg-cobalt-50 text-[10.5px] font-black text-ink-900 transition">
+                  −10d
+                </button>
+
+                <button id="naraPlayBtn" onclick="App.toggleReadAloud()" aria-label="Putar atau Jeda Narasi Nara"
+                  class="w-14 h-14 rounded-full btn-cobalt flex items-center justify-center text-white shadow-md">
+                  ${SpeechMgr.playing
                     ? `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
                     : `<svg viewBox="0 0 24 24" class="w-7 h-7 ml-1" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`
                   }
                 </button>
 
+                <button onclick="SpeechMgr.skip(10)" aria-label="Maju 10 detik" title="Maju 10 detik"
+                  class="px-2.5 h-9 rounded-full bg-surface hover:bg-cobalt-50 text-[10.5px] font-black text-ink-900 transition">
+                  +10d
+                </button>
+
                 <button onclick="App.openMaterial(${Math.min(CONTENT.materials.length - 1, this.selectedMatIdx + 1)})" ${this.selectedMatIdx === CONTENT.materials.length - 1 ? 'disabled' : ''}
-                  aria-label="Materi Berikutnya"
-                  class="w-11 h-11 rounded-full hover:bg-surface disabled:opacity-35 flex items-center justify-center text-royal-800 transition">
-                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M16 6h2v12h-2zm-1.5 6L6 18V6z"/></svg>
+                  aria-label="Materi Berikutnya" title="Materi Berikutnya"
+                  class="w-9 h-9 rounded-full hover:bg-surface disabled:opacity-30 flex items-center justify-center text-royal-800 transition">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M16 6h2v12h-2zm-1.5 6L6 18V6z"/></svg>
                 </button>
               </div>
             </div>
 
             <!-- 4 Tombol Utilitas Bawah Reader (Dengan Ikon 3D Glossy) -->
             <div class="grid grid-cols-4 gap-1.5 border-y border-[#EDF1F8] py-2.5 text-center">
-              <button onclick="UI.openGlossary('${mat.terms[0]}')" class="flex flex-col items-center gap-1 py-1 rounded-xl hover:bg-surface transition text-ink-900">
+              <button onclick="UI.openGlossary()" class="flex flex-col items-center gap-1 py-1 rounded-xl hover:bg-surface transition text-ink-900">
                 ${Icons.get('book', 'w-9 h-9')}
                 <span class="text-[10px] font-extrabold text-ink-600">Glosarium</span>
               </button>
@@ -4202,6 +4840,9 @@
               </div>
             </div>
 
+            <!-- Video YouTube Penjelasan Materi (Minimal 3 Video per Materi, Putar Langsung & Auto-Stop) -->
+            ${VideoMgr.renderSection(mat.videos, 'mat_' + mat.id, 'Video Penjelasan Materi')}
+
             <!-- Kartu Ringkas Menuju Simulasi / Lab Terpisah (Biar Halaman Baca Bersih!) -->
             ${(() => {
               const simLink = {
@@ -4297,6 +4938,7 @@
 
       openMaterial(idx) {
         this.stopSpeech();
+        VideoMgr.stopAll();
         AudioMgr.play('card');
         this.selectedMatIdx = idx;
         this.matDropdownOpen = false;
@@ -4316,6 +4958,7 @@
       openMaterialSection(idx, secIdx) {
         UI.closeSideMenu();
         this.stopSpeech();
+        VideoMgr.stopAll();
         AudioMgr.play('card');
         this.selectedMatIdx = idx;
         this.matDropdownOpen = false;
@@ -4495,6 +5138,13 @@
                 <div class="bg-star-50 border border-star-100 p-3 rounded-2xl text-amber-900"><b>⭐ Fakta:</b> ${port.funFact}</div>
               </div>
 
+              ${port.video ? `
+                <div class="space-y-1.5 pt-1">
+                  <p class="text-[11px] font-extrabold text-ink-900">🎬 Video Penjelasan ${port.name}</p>
+                  ${VideoMgr.renderCard(port.video, 'port_' + port.id)}
+                </div>
+              ` : ''}
+
               ${!isCompleted
                 ? `<button onclick="App.completePort('${port.id}')" class="btn-cobalt w-full py-3 rounded-2xl text-xs">✓ Tandai Bandar Dipahami (+5 XP)</button>`
                 : `<button onclick="App.openModule('simulasi', 'pelayaran')" class="btn-cobalt w-full py-3 rounded-2xl text-xs">Mulai Misi Pelayaran ⛵</button>`
@@ -4518,6 +5168,7 @@
       },
       setWindMode(mode) { AudioMgr.play('click'); StateMgr.data.map.windMode = mode; StateMgr.save(); this.render(); },
       selectPort(portId, focusMap = true) {
+        VideoMgr.stopAll();
         AudioMgr.play('card');
         StateMgr.data.map.selectedPortId = portId;
         this.portDropdownOpen = false;
@@ -4713,7 +5364,7 @@
                     </div>
                     <div class="space-y-1.5 pt-0.5">
                       <div class="w-full h-1.5 rounded-full bg-surface overflow-hidden">
-                        <div class="h-full ${c.bar} rounded-full transition-all duration-500" style="width:${Math.max(4, c.pct)}%"></div>
+                        <div class="h-full ${c.bar} rounded-full transition-all duration-500" style="width:${c.pct}%"></div>
                       </div>
                       <div class="flex items-center justify-between text-[10.5px] font-bold text-ink-400">
                         <span>${c.foot}</span>
@@ -5357,6 +6008,13 @@
               ⚠️ ${c.limitation}
             </div>
 
+            ${c.video ? `
+              <div class="space-y-1.5">
+                <p class="text-[11px] font-extrabold text-indigo-700">🎬 Video Pendukung Jejak Arsip</p>
+                ${VideoMgr.renderCard(c.video, 'arsip_' + c.id)}
+              </div>
+            ` : ''}
+
             <p class="text-xs font-extrabold text-ink-900">❓ ${c.question}</p>
             <div class="space-y-2">
               ${c.options.map((opt, oi) => {
@@ -5395,9 +6053,9 @@
         StateMgr.save();
         this.render();
       },
-      nextArchiveCase() { AudioMgr.play('click'); StateMgr.data.evaluasi.archiveIdx = (StateMgr.data.evaluasi.archiveIdx || 0) + 1; StateMgr.save(); this.render(); },
-      toggleArchiveReview() { AudioMgr.play('click'); StateMgr.data.evaluasi.archiveReviewMode = !StateMgr.data.evaluasi.archiveReviewMode; StateMgr.save(); this.render(); },
-      resetArchive() { AudioMgr.play('click'); StateMgr.data.evaluasi.archiveIdx = 0; StateMgr.data.progress.completedCases = {}; StateMgr.data.evaluasi.archiveReviewMode = false; StateMgr.save(); this.render(); },
+      nextArchiveCase() { VideoMgr.stopAll(); AudioMgr.play('click'); StateMgr.data.evaluasi.archiveIdx = (StateMgr.data.evaluasi.archiveIdx || 0) + 1; StateMgr.save(); this.render(); },
+      toggleArchiveReview() { VideoMgr.stopAll(); AudioMgr.play('click'); StateMgr.data.evaluasi.archiveReviewMode = !StateMgr.data.evaluasi.archiveReviewMode; StateMgr.save(); this.render(); },
+      resetArchive() { VideoMgr.stopAll(); AudioMgr.play('click'); StateMgr.data.evaluasi.archiveIdx = 0; StateMgr.data.progress.completedCases = {}; StateMgr.data.evaluasi.archiveReviewMode = false; StateMgr.save(); this.render(); },
 
       /* ---------------- TAB 4: PROGRES (Persis Layar Kanan Bawah Referensi "Mi progreso"!) ---------------- */
       renderProgres() {
@@ -5431,7 +6089,7 @@
                 <h3 class="font-display text-xl font-bold leading-tight">Pertahankan!</h3>
                 <p class="text-xs font-bold text-white/85">Kamu ${lvl.title} Hebat</p>
                 <div class="pt-1.5 w-full h-2.5 rounded-full bg-white/20 overflow-hidden">
-                  <div class="h-full bg-cobalt-500 rounded-full transition-all duration-500" style="width:${Math.max(12, pct)}%"></div>
+                  <div class="h-full bg-cobalt-500 rounded-full transition-all duration-500" style="width:${pct}%"></div>
                 </div>
               </div>
               ${renderStarMascotBadge()}
@@ -5481,7 +6139,7 @@
                 <p class="text-[11px] font-bold text-ink-400">Level saat ini</p>
                 <h4 class="font-display text-base font-bold text-ink-900 leading-tight">${lvl.title} Nusantara</h4>
                 <div class="w-full h-2.5 rounded-full bg-white overflow-hidden border border-[#E2EAF7]">
-                  <div class="h-full bg-cobalt-500 rounded-full transition-all duration-500" style="width:${Math.max(10, lvlPct)}%"></div>
+                  <div class="h-full bg-cobalt-500 rounded-full transition-all duration-500" style="width:${lvlPct}%"></div>
                 </div>
                 <p class="text-[11px] font-extrabold text-ink-600">${d.player.xp} / ${nextXp} XP</p>
               </div>
